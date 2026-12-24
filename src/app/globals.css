@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  /* Public Storefront Tokens */
+  --forest: #176B45;
+  --lilac: #FFF8EC;
+  --lilac-soft: #F5EDE0;
+  --cream: #FFFFFF;
+  --paper: #FFFFFF;
+  --lime: #FF9F43;
+  --ink-muted: #5A6B62;
+  --snack-green: #E8F5EE;
+  --ok: #2FA36B;
+  --warn: #F5B942;
+  --error: #B3261E;
+
+  /* Admin Dashboard Tokens */
+  --admin-bg: #F5F6F3;
+  --admin-surface: #FFFFFF;
+  --admin-line: #E1E4DC;
+  --admin-text: #26332C;
+  --admin-muted: #5A6B62;
+  --admin-primary: #176B45;
+  --admin-primary-soft: #E8F5EE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-hanken), system-ui, -apple-system, sans-serif;
+    color: #26332C;
+    background-color: #FFF8EC;
+    overflow-x: hidden;
+  }
+
+  /* Accessibility: Focus ring */
+  :focus-visible {
+    outline: 3px solid #FF9F43;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #176B45;
+  }
+
+  .admin-shell :focus-visible {
+    outline: 2px solid var(--admin-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+
+/* Respect prefers-reduced-motion (UX-09, design.md A8) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars on horizontal mobile category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print stylesheet for Admin Pick List */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

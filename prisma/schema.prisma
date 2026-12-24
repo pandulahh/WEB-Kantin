@@ -1,0 +1,438 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  PENGURUS
+}
+
+enum StockMode {
+  HARIAN
+  KUMULATIF
+}
+
+enum RevenueShareType {
+  NONE
+  PERSEN
+  NOMINAL_PER_UNIT
+}
+
+enum OverrideType {
+  TUTUP
+  BUKA
+}
+
+enum OrderStatus {
+  MENUNGGU_PEMBAYARAN
+  DIBAYAR
+  DIPROSES
+  SIAP_DIAMBIL
+  SELESAI
+  KEDALUWARSA
+  BATAL
+  REFUND
+}
+
+enum PaymentProvider {
+  SANDBOX
+  MIDTRANS
+  MANUAL
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  EXPIRED
+  FAILED
+  REFUNDED
+  LATE_PAID
+}
+
+enum ConsignStatus {
+  MENUNGGU
+  DISETUJUI
+  DITOLAK
+  REVISI
+}
+
+enum PayoutStatus {
+  BELUM
+  SUDAH
+}
+
+enum EmailType {
+  NOTA
+  LANJUT_BAYAR
+  SIAP_DIAMBIL
+  BATAL_REFUND
+  TITIPAN_KONFIRMASI
+  TITIPAN_KEPUTUSAN
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum ManagerStatusMode {
+  AUTO
+  SEDANG_BERTUGAS
+  TIDAK_BERTUGAS
+  AKAN_BERTUGAS
+  LIBUR
+}
+
+model Admin {
+  id            Int                  @id @default(autoincrement())
+  nama          String               @db.VarChar(191)
+  email         String               @unique @db.VarChar(191)
+  password_hash String               @db.VarChar(255)
+  role          AdminRole            @default(PENGURUS)
+  aktif         Boolean              @default(true)
+  created_at    DateTime             @default(now()) @db.DateTime(3)
+  updated_at    DateTime             @updatedAt @db.DateTime(3)
+  audit_logs    AuditLog[]
+  stock_logs    StockAdjustmentLog[]
+
+  @@map("admins")
+}
+
+model Category {
+  id                Int               @id @default(autoincrement())
+  nama              String            @db.VarChar(191)
+  slug              String            @unique @db.VarChar(191)
+  urutan            Int               @default(0)
+  deskripsi_singkat String            @db.VarChar(255)
+  ikon              String            @db.VarChar(64)
+  warna_aksen       String            @db.VarChar(32)
+  foto_kolase_url   String?           @db.VarChar(255)
+  products          Product[]
+  schedules         ProductSchedule[]
+
+  @@index([urutan])
+  @@map("categories")
+}
+
+model Consignor {
+  id               Int               @id @default(autoincrement())
+  nama             String            @db.VarChar(191)
+  kelas_status     String            @db.VarChar(120)
+  kontak           String            @db.VarChar(32)
+  email            String            @db.VarChar(191)
+  aktif            Boolean           @default(true)
+  created_at       DateTime          @default(now()) @db.DateTime(3)
+  products         Product[]
+  consign_requests ConsignRequest[]
+  payouts          ConsignorPayout[]
+
+  @@index([email])
+  @@map("consignors")
+}
+
+model Product {
+  id                 Int                  @id @default(autoincrement())
+  category_id        Int
+  consignor_id       Int?
+  nama               String               @db.VarChar(191)
+  slug               String               @unique @db.VarChar(191)
+  deskripsi          String               @db.Text
+  harga              Int
+  foto_url           String?              @db.VarChar(255)
+  aktif              Boolean              @default(true)
+  mode_stok          StockMode            @default(HARIAN)
+  stok_default       Int                  @default(20)
+  stok_per_hari      Json?
+  bisa_preorder      Boolean              @default(false)
+  maks_hari_preorder Int                  @default(1)
+  tipe_bagi_hasil    RevenueShareType     @default(NONE)
+  nilai_bagi_hasil   Int                  @default(0)
+  created_at         DateTime             @default(now()) @db.DateTime(3)
+  updated_at         DateTime             @updatedAt @db.DateTime(3)
+
+  category    Category             @relation(fields: [category_id], references: [id])
+  consignor   Consignor?           @relation(fields: [consignor_id], references: [id])
+  daily_stock DailyStock[]
+  schedules   ProductSchedule[]
+  order_items OrderItem[]
+  stock_logs  StockAdjustmentLog[]
+
+  @@index([category_id, aktif])
+  @@index([consignor_id])
+  @@map("products")
+}
+
+model DailyStock {
+  id         Int      @id @default(autoincrement())
+  product_id Int
+  tanggal    DateTime @db.Date
+  stok_awal  Int
+  terjual    Int      @default(0)
+  ditahan    Int      @default(0)
+  updated_at DateTime @updatedAt @db.DateTime(3)
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([product_id, tanggal])
+  @@index([tanggal])
+  @@map("daily_stock")
+}
+
+model StockAdjustmentLog {
+  id           Int      @id @default(autoincrement())
+  product_id   Int
+  admin_id     Int?
+  tanggal      DateTime @db.Date
+  perubahan    Int
+  stok_sebelum Int
+  stok_sesudah Int
+  alasan       String   @db.VarChar(255)
+  created_at   DateTime @default(now()) @db.DateTime(3)
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  admin   Admin?  @relation(fields: [admin_id], references: [id], onDelete: SetNull)
+
+  @@index([product_id, tanggal])
+  @@map("stock_adjustment_logs")
+}
+
+model ProductSchedule {
+  id          Int      @id @default(autoincrement())
+  product_id  Int?
+  category_id Int?
+  hari        Int?
+  jam_mulai   String   @db.VarChar(5)
+  jam_selesai String   @db.VarChar(5)
+  aktif       Boolean  @default(true)
+
+  product  Product?  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  category Category? @relation(fields: [category_id], references: [id], onDelete: Cascade)
+
+  @@index([product_id])
+  @@index([category_id])
+  @@map("product_schedules")
+}
+
+model StoreHour {
+  id        Int     @id @default(autoincrement())
+  hari      Int     @unique
+  nama_hari String  @db.VarChar(24)
+  buka      String  @db.VarChar(5)
+  tutup     String  @db.VarChar(5)
+  libur     Boolean @default(false)
+
+  @@map("store_hours")
+}
+
+model ScheduleOverride {
+  id         Int          @id @default(autoincrement())
+  tanggal    DateTime     @unique @db.Date
+  tipe       OverrideType
+  buka       String?      @db.VarChar(5)
+  tutup      String?      @db.VarChar(5)
+  keterangan String       @db.VarChar(255)
+  created_at DateTime     @default(now()) @db.DateTime(3)
+
+  @@map("overrides")
+}
+
+model PickupSlot {
+  id          Int     @id @default(autoincrement())
+  nama        String  @db.VarChar(64)
+  jam_mulai   String  @db.VarChar(5)
+  jam_selesai String  @db.VarChar(5)
+  urutan      Int     @default(0)
+  aktif       Boolean @default(true)
+
+  @@map("pickup_slots")
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  kode          String      @unique @db.VarChar(191)
+  nama          String      @db.VarChar(191)
+  kelas         String      @db.VarChar(120)
+  email         String      @db.VarChar(191)
+  whatsapp      String?     @db.VarChar(32)
+  catatan       String?     @db.Text
+  waktu_ambil   String      @db.VarChar(120)
+  tanggal_ambil DateTime    @db.Date
+  total         Int
+  status        OrderStatus @default(MENUNGGU_PEMBAYARAN)
+  dibuka_admin  Boolean     @default(false)
+  created_at    DateTime    @default(now()) @db.DateTime(3)
+  updated_at    DateTime    @updatedAt @db.DateTime(3)
+
+  items      OrderItem[]
+  payments   Payment[]
+  email_logs EmailLog[]
+
+  @@index([email])
+  @@index([status, tanggal_ambil])
+  @@index([created_at])
+  @@map("orders")
+}
+
+model OrderItem {
+  id              Int     @id @default(autoincrement())
+  order_id        Int
+  product_id      Int
+  consignor_id    Int?
+  nama_snapshot   String  @db.VarChar(191)
+  harga_snapshot  Int
+  qty             Int
+  subtotal        Int
+  komisi_snapshot Int     @default(0)
+  bagian_penitip  Int     @default(0)
+  catatan         String? @db.VarChar(255)
+
+  order   Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [product_id], references: [id])
+
+  @@index([order_id])
+  @@index([consignor_id])
+  @@map("order_items")
+}
+
+model Payment {
+  id            Int             @id @default(autoincrement())
+  order_id      Int
+  provider      PaymentProvider @default(SANDBOX)
+  provider_ref  String          @unique @db.VarChar(191)
+  amount        Int
+  fee_gateway   Int             @default(0)
+  status        PaymentStatus   @default(PENDING)
+  qris_payload  String?         @db.Text
+  expires_at    DateTime        @db.DateTime(3)
+  paid_at       DateTime?       @db.DateTime(3)
+  raw_webhook   String?         @db.Text
+  alasan_manual String?         @db.Text
+  created_at    DateTime        @default(now()) @db.DateTime(3)
+  updated_at    DateTime        @updatedAt @db.DateTime(3)
+
+  order Order @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id])
+  @@index([status, expires_at])
+  @@map("payments")
+}
+
+model WebhookEvent {
+  id          Int      @id @default(autoincrement())
+  provider    String   @db.VarChar(64)
+  event_id    String   @db.VarChar(191)
+  payload     String?  @db.Text
+  diterima_at DateTime @default(now()) @db.DateTime(3)
+
+  @@unique([provider, event_id])
+  @@map("webhook_events")
+}
+
+model ConsignRequest {
+  id            Int           @id @default(autoincrement())
+  consignor_id  Int?
+  nama_penitip  String        @db.VarChar(191)
+  kelas_status  String        @db.VarChar(120)
+  whatsapp      String        @db.VarChar(32)
+  email         String        @db.VarChar(191)
+  data_produk   Json
+  status        ConsignStatus @default(MENUNGGU)
+  catatan_admin String?       @db.Text
+  created_at    DateTime      @default(now()) @db.DateTime(3)
+  updated_at    DateTime      @updatedAt @db.DateTime(3)
+
+  consignor Consignor? @relation(fields: [consignor_id], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("consign_requests")
+}
+
+model ConsignorPayout {
+  id              Int          @id @default(autoincrement())
+  consignor_id    Int
+  periode_awal    DateTime     @db.Date
+  periode_akhir   DateTime     @db.Date
+  total_penjualan Int
+  total_komisi    Int
+  total_dibayar   Int
+  status          PayoutStatus @default(BELUM)
+  tanggal_bayar   DateTime?    @db.DateTime(3)
+  catatan         String?      @db.Text
+  created_at      DateTime     @default(now()) @db.DateTime(3)
+
+  consignor Consignor @relation(fields: [consignor_id], references: [id], onDelete: Cascade)
+
+  @@index([consignor_id, status])
+  @@map("consignor_payouts")
+}
+
+model EmailLog {
+  id          Int         @id @default(autoincrement())
+  order_id    Int?
+  tujuan      String      @db.VarChar(191)
+  subjek      String      @db.VarChar(255)
+  tipe        EmailType
+  status      EmailStatus @default(PENDING)
+  html_body   String?     @db.LongText
+  error_msg   String?     @db.Text
+  retry_count Int         @default(0)
+  sent_at     DateTime?   @db.DateTime(3)
+  created_at  DateTime    @default(now()) @db.DateTime(3)
+
+  order Order? @relation(fields: [order_id], references: [id], onDelete: SetNull)
+
+  @@index([status, retry_count])
+  @@index([order_id])
+  @@map("email_logs")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  admin_id   Int?
+  aksi       String   @db.VarChar(100)
+  target     String   @db.VarChar(191)
+  detail     String   @db.Text
+  created_at DateTime @default(now()) @db.DateTime(3)
+
+  admin Admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull)
+
+  @@index([aksi])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key   String @id @db.VarChar(191)
+  value String @db.Text
+
+  @@map("settings")
+}
+
+model CanteenManager {
+  id            Int               @id @default(autoincrement())
+  nama          String            @db.VarChar(191)
+  jabatan       String            @db.VarChar(120)
+  foto_url      String?           @db.VarChar(255)
+  hari_tugas    Json
+  shift_mulai   String            @db.VarChar(5)
+  shift_selesai String            @db.VarChar(5)
+  status_manual ManagerStatusMode @default(AUTO)
+  deskripsi     String?           @db.Text
+  pengganti_id  Int?
+  urutan        Int               @default(0)
+  aktif         Boolean           @default(true)
+  created_at    DateTime          @default(now()) @db.DateTime(3)
+  updated_at    DateTime          @updatedAt @db.DateTime(3)
+
+  pengganti CanteenManager?  @relation("ManagerSubstitute", fields: [pengganti_id], references: [id], onDelete: SetNull)
+  digantikan CanteenManager[] @relation("ManagerSubstitute")
+
+  @@index([aktif, urutan])
+  @@map("canteen_managers")
+}
