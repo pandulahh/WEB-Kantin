@@ -160,7 +160,7 @@ export async function PATCH(req: NextRequest) {
         tujuan: reqRow.email,
         subjek: `[SMART-K] Status Pengajuan Titip Jualan: ${body.status}`,
         tipe: EmailType.TITIPAN_KEPUTUSAN,
-        htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#176B45;">
+        htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#145A45;">
           <h2>Update Pengajuan Titip Jualan</h2>
           <p>Halo ${reqRow.nama_penitip}, pengajuan titip jualan kamu berstatus: <strong>${body.status}</strong>.</p>
           ${body.catatan_admin ? `<p>Catatan pengurus: ${body.catatan_admin}</p>` : ""}

@@ -152,7 +152,7 @@ export async function PATCH(req: NextRequest) {
         tujuan: payment.order.email,
         subjek: `[SMART-K] Refund Pesanan ${payment.order.kode}`,
         tipe: EmailType.BATAL_REFUND,
-        htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#176B45;">
+        htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#145A45;">
           <h2>Informasi Refund</h2>
           <p>Dana untuk pesanan <strong>${payment.order.kode}</strong> sebesar Rp ${payment.amount.toLocaleString("id-ID")} telah diproses refund. Alasan: ${body.alasan}</p>
         </div>`,

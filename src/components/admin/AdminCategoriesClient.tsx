@@ -68,12 +68,12 @@ export function AdminCategoriesClient() {
         {categories.map((c, idx) => (
           <div
             key={c.id}
-            className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3.5">
               <div
                 style={{ backgroundColor: c.warna_aksen }}
-                className="w-12 h-12 rounded-[10px] border border-[#E1E4DC] flex items-center justify-center font-bold text-sm shrink-0"
+                className="w-12 h-12 rounded-[12px] border border-[#E1E4DC] flex items-center justify-center font-bold text-sm shrink-0"
               >
                 #{c.urutan}
               </div>
@@ -90,7 +90,7 @@ export function AdminCategoriesClient() {
                 type="button"
                 disabled={idx === 0}
                 onClick={() => swapOrder(idx, -1)}
-                className="p-2 rounded-[8px] border border-[#E1E4DC] disabled:opacity-40"
+                className="p-2 rounded-[12px] border border-[#E1E4DC] disabled:opacity-40"
               >
                 <ArrowUp className="w-4 h-4" />
               </button>
@@ -98,12 +98,12 @@ export function AdminCategoriesClient() {
                 type="button"
                 disabled={idx === categories.length - 1}
                 onClick={() => swapOrder(idx, 1)}
-                className="p-2 rounded-[8px] border border-[#E1E4DC] disabled:opacity-40"
+                className="p-2 rounded-[12px] border border-[#E1E4DC] disabled:opacity-40"
               >
                 <ArrowDown className="w-4 h-4" />
               </button>
 
-              <label className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer hover:bg-[#F5F6F3]">
+              <label className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer hover:bg-[#F5F6F3]">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{c.foto_kolase_url ? "Ganti Foto Kolase" : "Timpa Foto Kolase"}</span>
                 <input
@@ -121,7 +121,7 @@ export function AdminCategoriesClient() {
                 <button
                   type="button"
                   onClick={() => updateCat(c.id, { foto_kolase_url: null })}
-                  className="rounded-[8px] border border-[#B3261E]/30 text-[#B3261E] px-3 h-9 text-xs font-semibold"
+                  className="rounded-[12px] border border-[#B3261E]/30 text-[#B3261E] px-3 h-9 text-xs font-semibold"
                 >
                   Reset Otomatis
                 </button>

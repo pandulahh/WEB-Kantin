@@ -62,14 +62,14 @@ export function AdminUsersClient() {
   return (
     <div className="space-y-6">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
           {msg}
         </div>
       )}
 
       <form
         onSubmit={createUser}
-        className="bg-white border border-[#E1E4DC] rounded-[10px] p-5 space-y-4 max-w-xl"
+        className="bg-white border border-[#E1E4DC] rounded-[12px] p-5 space-y-4 max-w-xl"
       >
         <h2 className="font-bold text-sm">Tambah Akun Pengurus / Super Admin</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -79,7 +79,7 @@ export function AdminUsersClient() {
             placeholder="Nama Lengkap"
             value={nama}
             onChange={(e) => setNama(e.target.value)}
-            className="h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+            className="h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
           />
           <input
             type="email"
@@ -87,7 +87,7 @@ export function AdminUsersClient() {
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+            className="h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
           />
           <input
             type="password"
@@ -96,12 +96,12 @@ export function AdminUsersClient() {
             placeholder="Password (min. 8 karakter)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+            className="h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
           />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as AdminRole)}
-            className="h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+            className="h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
           >
             <option value="PENGURUS">Pengurus / Kasir</option>
             <option value="SUPER_ADMIN">Super Admin</option>
@@ -109,13 +109,13 @@ export function AdminUsersClient() {
         </div>
         <button
           type="submit"
-          className="rounded-[8px] bg-[#176B45] text-white px-5 h-10 text-sm font-semibold"
+          className="rounded-[12px] bg-[#145A45] text-white px-5 h-10 text-sm font-semibold"
         >
           Buat Akun
         </button>
       </form>
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F5F6F3] border-b border-[#E1E4DC] text-xs uppercase text-[#5A6B62]">
             <tr>
@@ -137,7 +137,7 @@ export function AdminUsersClient() {
                   <button
                     type="button"
                     onClick={() => toggleActive(u)}
-                    className="rounded-[6px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold"
+                    className="rounded-[12px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold"
                   >
                     {u.aktif ? "Nonaktifkan" : "Aktifkan"}
                   </button>

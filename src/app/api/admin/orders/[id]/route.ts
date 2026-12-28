@@ -113,7 +113,7 @@ export async function PATCH(
           tujuan: order.email,
           subjek: `[SMART-K] Pesanan ${order.kode} Siap Diambil!`,
           tipe: EmailType.SIAP_DIAMBIL,
-          htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#176B45;">
+          htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#145A45;">
             <h2>Pesanan Siap Diambil</h2>
             <p>Halo ${order.nama}, pesanan <strong>${order.kode}</strong> sudah siap diambil di loket SMART-K (${order.waktu_ambil}).</p>
           </div>`,
@@ -126,7 +126,7 @@ export async function PATCH(
           tujuan: order.email,
           subjek: `[SMART-K] Pesanan ${order.kode} Dibatalkan`,
           tipe: EmailType.BATAL_REFUND,
-          htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#176B45;">
+          htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#145A45;">
             <h2>Pesanan Dibatalkan</h2>
             <p>Pesanan <strong>${order.kode}</strong> dibatalkan. ${body.alasan ? `Alasan: ${body.alasan}` : ""}</p>
           </div>`,

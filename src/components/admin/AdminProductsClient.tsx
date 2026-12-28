@@ -151,7 +151,7 @@ export function AdminProductsClient() {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#176B45] text-white px-4 h-10 text-sm font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#145A45] text-white px-4 h-10 text-sm font-semibold"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Produk</span>
@@ -161,7 +161,7 @@ export function AdminProductsClient() {
       {showForm && (
         <form
           onSubmit={handleSave}
-          className="bg-white border border-[#E1E4DC] rounded-[10px] p-5 space-y-4 max-w-2xl"
+          className="bg-white border border-[#E1E4DC] rounded-[12px] p-5 space-y-4 max-w-2xl"
         >
           <h2 className="font-bold text-base">
             {editingId ? "Edit Produk" : "Tambah Produk Baru"}
@@ -175,7 +175,7 @@ export function AdminProductsClient() {
                 required
                 value={form.nama}
                 onChange={(e) => setForm({ ...form, nama: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -183,7 +183,7 @@ export function AdminProductsClient() {
               <select
                 value={form.category_id}
                 onChange={(e) => setForm({ ...form, category_id: Number(e.target.value) })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -200,7 +200,7 @@ export function AdminProductsClient() {
                 min={100}
                 value={form.harga}
                 onChange={(e) => setForm({ ...form, harga: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -211,7 +211,7 @@ export function AdminProductsClient() {
                 min={0}
                 value={form.stok_default}
                 onChange={(e) => setForm({ ...form, stok_default: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -219,7 +219,7 @@ export function AdminProductsClient() {
               <select
                 value={form.mode_stok}
                 onChange={(e) => setForm({ ...form, mode_stok: e.target.value as StockMode })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
               >
                 <option value="HARIAN">Harian (Reset Tiap Hari)</option>
                 <option value="KUMULATIF">Kumulatif (Tidak Direset)</option>
@@ -230,7 +230,7 @@ export function AdminProductsClient() {
               <select
                 value={form.consignor_id}
                 onChange={(e) => setForm({ ...form, consignor_id: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
               >
                 <option value="">Milik Kantin (Bukan Titipan)</option>
                 {consignors.map((c) => (
@@ -243,7 +243,7 @@ export function AdminProductsClient() {
           </div>
 
           {form.consignor_id && (
-            <div className="grid gap-3.5 sm:grid-cols-2 bg-[#F5F6F3] p-3 rounded-[8px]">
+            <div className="grid gap-3.5 sm:grid-cols-2 bg-[#F5F6F3] p-3 rounded-[12px]">
               <div>
                 <label className="block text-xs font-semibold mb-1">Skema Bagi Hasil</label>
                 <select
@@ -251,7 +251,7 @@ export function AdminProductsClient() {
                   onChange={(e) =>
                     setForm({ ...form, tipe_bagi_hasil: e.target.value as RevenueShareType })
                   }
-                  className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                  className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
                 >
                   <option value="PERSEN">Persentase Komisi Kantin (%)</option>
                   <option value="NOMINAL_PER_UNIT">Nominal Komisi / Unit (Rp)</option>
@@ -264,7 +264,7 @@ export function AdminProductsClient() {
                   min={0}
                   value={form.nilai_bagi_hasil}
                   onChange={(e) => setForm({ ...form, nilai_bagi_hasil: e.target.value })}
-                  className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                  className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
                 />
               </div>
             </div>
@@ -277,12 +277,12 @@ export function AdminProductsClient() {
               required
               value={form.deskripsi}
               onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-              className="w-full p-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+              className="w-full p-3 rounded-[12px] border border-[#E1E4DC] text-sm"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <label className="inline-flex items-center gap-2 rounded-[8px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer">
+            <label className="inline-flex items-center gap-2 rounded-[12px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>Unggah Foto</span>
               <input
@@ -296,7 +296,7 @@ export function AdminProductsClient() {
               />
             </label>
             {form.foto_url && (
-              <img src={form.foto_url} alt="Preview" className="w-10 h-10 rounded-[6px] object-cover" />
+              <img src={form.foto_url} alt="Preview" className="w-10 h-10 rounded-[12px] object-cover" />
             )}
             <label className="flex items-center gap-2 text-xs font-semibold">
               <input
@@ -319,14 +319,14 @@ export function AdminProductsClient() {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-[8px] bg-[#176B45] text-white px-5 h-10 text-sm font-semibold"
+              className="rounded-[12px] bg-[#145A45] text-white px-5 h-10 text-sm font-semibold"
             >
               Simpan Produk
             </button>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-[8px] border border-[#E1E4DC] px-4 h-10 text-sm font-semibold"
+              className="rounded-[12px] border border-[#E1E4DC] px-4 h-10 text-sm font-semibold"
             >
               Batal
             </button>
@@ -334,7 +334,7 @@ export function AdminProductsClient() {
         </form>
       )}
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F5F6F3] border-b border-[#E1E4DC] text-xs uppercase text-[#5A6B62]">
             <tr>
@@ -353,7 +353,7 @@ export function AdminProductsClient() {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2.5">
                     {p.foto_url && (
-                      <img src={p.foto_url} alt={p.nama} className="w-10 h-10 rounded-[6px] object-cover" />
+                      <img src={p.foto_url} alt={p.nama} className="w-10 h-10 rounded-[12px] object-cover" />
                     )}
                     <div>
                       <div className="font-semibold">{p.nama}</div>
@@ -371,7 +371,7 @@ export function AdminProductsClient() {
                 <td className="px-4 py-3 text-xs">{p.bisa_preorder ? "Ya" : "Tidak"}</td>
                 <td className="px-4 py-3">
                   <span
-                    className={`rounded-[6px] px-2 py-0.5 text-xs font-semibold ${
+                    className={`rounded-[12px] px-2 py-0.5 text-xs font-semibold ${
                       p.aktif ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#E5E7EB] text-[#374151]"
                     }`}
                   >
@@ -383,14 +383,14 @@ export function AdminProductsClient() {
                     <button
                       type="button"
                       onClick={() => openEdit(p)}
-                      className="p-1.5 rounded-[6px] border border-[#E1E4DC] hover:bg-[#F5F6F3]"
+                      className="p-1.5 rounded-[12px] border border-[#E1E4DC] hover:bg-[#F5F6F3]"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(p.id)}
-                      className="p-1.5 rounded-[6px] border border-[#B3261E]/30 text-[#B3261E] hover:bg-[#FEE2E2]"
+                      className="p-1.5 rounded-[12px] border border-[#B3261E]/30 text-[#B3261E] hover:bg-[#FEE2E2]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

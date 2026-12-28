@@ -24,7 +24,7 @@ export function CategoryCollage({
 
     const content = (
       <div
-        className={`group relative overflow-hidden rounded-[24px] p-5 bg-white text-[#26332C] transition-transform duration-200 ease-out hover:-translate-y-1 flex flex-col justify-between border border-[#26332C]/10 ${
+        className={`group relative overflow-hidden rounded-[12px] p-5 bg-white text-[#29352F] transition-transform duration-200 ease-out hover:-translate-y-1 flex flex-col justify-between border border-[#29352F]/10 ${
           isGallery
             ? "h-full min-h-[250px]"
             : isLarge
@@ -33,7 +33,7 @@ export function CategoryCollage({
         }`}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF8EC] px-3 py-1.5 text-xs font-bold text-[#176B45]">
+          <div className="inline-flex items-center gap-2 rounded-[12px] bg-[#FFF8EE] px-3 py-1.5 text-xs font-bold text-[#145A45]">
             <CategoryIcon name={cat.ikon} className="w-4 h-4" />
             <span>
               {cat.available_now_count > 0
@@ -41,7 +41,7 @@ export function CategoryCollage({
                 : cat.next_schedule_label || `${cat.total_products} menu`}
             </span>
           </div>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF9F43] text-[#26332C] opacity-90 group-hover:opacity-100 transition-opacity shrink-0">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FF784F] text-[#29352F] opacity-90 group-hover:opacity-100 transition-opacity shrink-0">
             <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
           </span>
         </div>
@@ -65,7 +65,7 @@ export function CategoryCollage({
               {images.map((src, idx) => (
                 <div
                   key={idx}
-                  className={`relative overflow-hidden rounded-[14px] bg-white/60 ${
+                  className={`relative overflow-hidden rounded-[12px] bg-white/60 ${
                     isLarge && !isGallery ? "aspect-[4/3]" : "aspect-square"
                   }`}
                 >
@@ -79,8 +79,8 @@ export function CategoryCollage({
               ))}
             </div>
           ) : (
-            <div className="flex items-center justify-center py-6 rounded-[18px] bg-white/50">
-              <CategoryIcon name={cat.ikon} className="w-12 h-12 text-[#176B45]" />
+            <div className="flex items-center justify-center py-6 rounded-[12px] bg-white/50">
+              <CategoryIcon name={cat.ikon} className="w-12 h-12 text-[#145A45]" />
             </div>
           )}
         </div>
@@ -89,7 +89,7 @@ export function CategoryCollage({
           <h3 className={`${isLarge ? "text-2xl sm:text-3xl" : "text-xl"} font-bold tracking-tight`}>
             {cat.nama}
           </h3>
-          <p className="text-sm text-[#176B45]/80 mt-1 line-clamp-1">{cat.deskripsi_singkat}</p>
+          <p className="text-sm text-[#145A45]/80 mt-1 line-clamp-1">{cat.deskripsi_singkat}</p>
         </div>
       </div>
     );
@@ -100,7 +100,7 @@ export function CategoryCollage({
           key={cat.id}
           type="button"
           onClick={() => onSelectCategory(cat.slug)}
-          className="text-left w-full h-full focus-visible:rounded-[24px]"
+          className="text-left w-full h-full focus-visible:rounded-[12px]"
         >
           {content}
         </button>
@@ -115,44 +115,27 @@ export function CategoryCollage({
   };
 
   const renderCompactGalleryTile = (cat: PublicCategoryDTO) => {
-    const coverImg = cat.mosaic_images[0] || null;
     const card = (
-      <div className="group h-full min-h-[164px] rounded-[22px] bg-white border border-[#26332C]/10 p-4 flex flex-col justify-between gap-3.5 text-[#26332C] transition-transform duration-200 ease-out hover:-translate-y-1">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-16 h-16 rounded-[14px] bg-[#FFF8EC] overflow-hidden shrink-0 flex items-center justify-center">
-              {coverImg ? (
-                <img
-                  src={coverImg}
-                  alt={cat.nama}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              ) : (
-                <CategoryIcon name={cat.ikon} className="w-7 h-7 text-[#176B45]" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-lg font-bold tracking-tight text-[#26332C] truncate">
-                {cat.nama}
-              </h3>
-              <p className="text-xs text-[#5A6B62] line-clamp-2 mt-0.5">{cat.deskripsi_singkat}</p>
+      <div className="group h-full rounded-[12px] bg-white border border-[#29352F]/10 px-3.5 py-3 flex items-center justify-between gap-3 text-[#29352F] transition-transform duration-200 ease-out hover:-translate-y-0.5">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-11 h-11 rounded-[12px] bg-[#FFF8EE] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <CategoryIcon name={cat.ikon} className="w-5 h-5 text-[#145A45]" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-[#29352F] truncate">
+              {cat.nama}
+            </h3>
+            <div className="text-[11px] font-medium text-[#145A45] truncate">
+              {cat.available_now_count > 0
+                ? `${cat.available_now_count} tersedia`
+                : cat.next_schedule_label || `${cat.total_products} menu`}
             </div>
           </div>
-
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF9F43] text-[#26332C] shrink-0 transition-transform duration-200 group-hover:scale-105">
-            <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
-          </span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 self-start rounded-full bg-[#FFF8EC] px-3 py-1 text-xs font-bold text-[#176B45]">
-          <CategoryIcon name={cat.ikon} className="w-3.5 h-3.5" />
-          <span>
-            {cat.available_now_count > 0
-              ? `${cat.available_now_count} tersedia sekarang`
-              : cat.next_schedule_label || `${cat.total_products} menu`}
-          </span>
-        </div>
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-[12px] bg-[#FF784F] text-[#29352F] shrink-0 transition-transform duration-200 group-hover:scale-105">
+          <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+        </span>
       </div>
     );
 
@@ -162,7 +145,7 @@ export function CategoryCollage({
           key={cat.id}
           type="button"
           onClick={() => onSelectCategory(cat.slug)}
-          className="text-left w-full h-full focus-visible:rounded-[22px]"
+          className="text-left w-full h-full focus-visible:rounded-[12px]"
         >
           {card}
         </button>
@@ -179,23 +162,25 @@ export function CategoryCollage({
   return (
     <section
       aria-label="Kolase kategori menu"
-      className="rounded-[28px] bg-[#176B45] p-5 sm:p-7 text-[#FFF8EC]"
+      className={`rounded-[12px] bg-[#145A45] text-[#FFF8EE] ${
+        variant === "gallery" ? "p-4 sm:p-5" : "p-5 sm:p-7"
+      }`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-1 ${variant === "gallery" ? "mb-3.5" : "mb-5"}`}>
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#FF9F43]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFD166]">
             Jelajahi Kategori
           </span>
-          <h2 className="text-2xl sm:text-[32px] font-bold tracking-tight leading-tight mt-1 text-white">
+          <h2 className={`${variant === "gallery" ? "text-xl sm:text-[24px]" : "text-2xl sm:text-[32px]"} font-bold tracking-tight leading-tight mt-0.5 text-white`}>
             Pilih sesuai kebutuhanmu
           </h2>
         </div>
       </div>
 
       {variant === "gallery" ? (
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-1 no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-3.5 sm:overflow-visible">
           {categories.map((cat) => (
-            <div key={cat.id} className="min-w-[80%] snap-start sm:min-w-0">
+            <div key={cat.id} className="min-w-[72%] snap-start sm:min-w-0">
               {renderCompactGalleryTile(cat)}
             </div>
           ))}

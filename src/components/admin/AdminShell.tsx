@@ -107,10 +107,10 @@ export function AdminShell({
             key={href}
             href={href}
             onClick={() => isMobile && setMobileOpen(false)}
-            className={`flex items-center justify-between gap-2.5 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
+            className={`flex items-center justify-between gap-2.5 rounded-[12px] px-3 py-2.5 text-sm font-medium transition-colors ${
               active
-                ? "bg-[#F5EDE0] text-[#176B45] font-semibold"
-                : "text-[#5A6B62] hover:bg-[#F5F6F3] hover:text-[#26332C]"
+                ? "bg-[#FFF8EE] text-[#145A45] font-semibold"
+                : "text-[#5A6B62] hover:bg-[#F5F6F3] hover:text-[#29352F]"
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -118,7 +118,7 @@ export function AdminShell({
               {(!collapsed || isMobile) && <span className="truncate">{label}</span>}
             </div>
             {badge !== undefined && (!collapsed || isMobile) && (
-              <span className="rounded-full bg-[#FEF3C7] text-[#F5B942] px-2 py-0.5 text-[11px] font-bold">
+              <span className="rounded-[12px] bg-[#FEF3C7] text-[#FFD166] px-2 py-0.5 text-[11px] font-bold">
                 {badge}
               </span>
             )}
@@ -129,7 +129,7 @@ export function AdminShell({
   );
 
   return (
-    <div className="admin-shell min-h-screen flex bg-[#F5F6F3] text-[#26332C]">
+    <div className="admin-shell min-h-screen flex bg-[#F5F6F3] text-[#29352F]">
       {/* Desktop Sidebar */}
       <aside
         className={`no-print hidden md:flex flex-col border-r border-[#E1E4DC] bg-white transition-all duration-150 shrink-0 ${
@@ -138,8 +138,8 @@ export function AdminShell({
       >
         <div className="h-14 px-3.5 border-b border-[#E1E4DC] flex items-center justify-between">
           {!collapsed && (
-            <Link href="/admin" className="flex items-center gap-2 font-bold text-[#176B45]">
-              <img src="/images/smart-k-logo.svg" alt="SMART-K" className="w-7 h-7 rounded-[8px]" />
+            <Link href="/admin" className="flex items-center gap-2 font-bold text-[#145A45]">
+              <img src="/images/smart-k-logo.svg" alt="SMART-K" className="w-7 h-7 rounded-[12px]" />
               <span className="text-sm">SMART-K Admin</span>
             </Link>
           )}
@@ -147,7 +147,7 @@ export function AdminShell({
             type="button"
             aria-label="Lipat sidebar"
             onClick={() => setCollapsed((c) => !c)}
-            className="p-1.5 rounded-[8px] text-[#5A6B62] hover:bg-[#F5F6F3]"
+            className="p-1.5 rounded-[12px] text-[#5A6B62] hover:bg-[#F5F6F3]"
           >
             {collapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
@@ -161,7 +161,7 @@ export function AdminShell({
           <div className="fixed inset-0 bg-black/30" onClick={() => setMobileOpen(false)} />
           <aside className="relative z-10 w-[250px] bg-white h-full flex flex-col border-r border-[#E1E4DC]">
             <div className="h-14 px-4 border-b border-[#E1E4DC] flex items-center justify-between">
-              <span className="font-bold text-sm text-[#176B45]">SMART-K Admin</span>
+              <span className="font-bold text-sm text-[#145A45]">SMART-K Admin</span>
               <button
                 type="button"
                 aria-label="Tutup menu"
@@ -184,20 +184,20 @@ export function AdminShell({
               type="button"
               aria-label="Buka menu"
               onClick={() => setMobileOpen(true)}
-              className="md:hidden p-1.5 rounded-[8px] border border-[#E1E4DC]"
+              className="md:hidden p-1.5 rounded-[12px] border border-[#E1E4DC]"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-base sm:text-lg font-bold text-[#26332C] truncate">{title}</h1>
+            <h1 className="text-base sm:text-lg font-bold text-[#29352F] truncate">{title}</h1>
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <span
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-xs font-semibold border ${
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-[12px] px-2.5 py-1 text-xs font-semibold border ${
                 emergencyClosed
                   ? "bg-[#FEE2E2] text-[#B3261E] border-[#B3261E]/20"
                   : canteenOpen
-                  ? "bg-[#DCFCE7] text-[#2FA36B] border-[#2FA36B]/20"
+                  ? "bg-[#DCFCE7] text-[#24A879] border-[#24A879]/20"
                   : "bg-[#F5F6F3] text-[#5A6B62] border-[#E1E4DC]"
               }`}
             >
@@ -208,9 +208,9 @@ export function AdminShell({
               type="button"
               disabled={togglingEmergency}
               onClick={handleEmergencyToggle}
-              className={`rounded-[8px] px-3 h-8 text-xs font-semibold border transition-colors ${
+              className={`rounded-[12px] px-3 h-8 text-xs font-semibold border transition-colors ${
                 emergencyClosed
-                  ? "bg-[#176B45] text-white border-[#176B45]"
+                  ? "bg-[#145A45] text-white border-[#145A45]"
                   : "bg-white text-[#B3261E] border-[#B3261E]/40 hover:bg-[#FEE2E2]"
               }`}
             >
@@ -218,7 +218,7 @@ export function AdminShell({
             </button>
 
             <div className="hidden lg:block text-right text-xs">
-              <div className="font-semibold text-[#26332C]">{admin.nama}</div>
+              <div className="font-semibold text-[#29352F]">{admin.nama}</div>
               <div className="text-[#5A6B62]">{admin.role === "SUPER_ADMIN" ? "Super Admin" : "Pengurus"}</div>
             </div>
 
@@ -226,7 +226,7 @@ export function AdminShell({
               type="button"
               onClick={handleLogout}
               title="Keluar"
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#E1E4DC] px-2.5 h-8 text-xs font-semibold text-[#5A6B62] hover:bg-[#F5F6F3]"
+              className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#E1E4DC] px-2.5 h-8 text-xs font-semibold text-[#5A6B62] hover:bg-[#F5F6F3]"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Keluar</span>

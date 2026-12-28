@@ -52,26 +52,26 @@ export function AdminReportsClient({ defaultDate }: { defaultDate: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <input
             type="date"
             value={start}
             onChange={(e) => setStart(e.target.value)}
-            className="h-9 px-3 rounded-[8px] border border-[#E1E4DC] text-xs"
+            className="h-9 px-3 rounded-[12px] border border-[#E1E4DC] text-xs"
           />
           <span>s/d</span>
           <input
             type="date"
             value={end}
             onChange={(e) => setEnd(e.target.value)}
-            className="h-9 px-3 rounded-[8px] border border-[#E1E4DC] text-xs"
+            className="h-9 px-3 rounded-[12px] border border-[#E1E4DC] text-xs"
           />
         </div>
         <button
           type="button"
           onClick={exportCsv}
-          className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#176B45] text-white px-4 h-9 text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#145A45] text-white px-4 h-9 text-xs font-semibold"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Ekspor CSV</span>
@@ -81,32 +81,32 @@ export function AdminReportsClient({ defaultDate }: { defaultDate: string }) {
       {data && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4">
               <div className="text-xs text-[#5A6B62]">Pendapatan Kotor ({data.summary.orderCount} order)</div>
               <div className="text-xl font-bold mt-1">{formatRupiah(data.summary.grossRevenue)}</div>
             </div>
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4">
               <div className="text-xs text-[#5A6B62]">Biaya Gateway (Ditanggung Kantin)</div>
-              <div className="text-xl font-bold text-[#F5B942] mt-1">
+              <div className="text-xl font-bold text-[#FFD166] mt-1">
                 -{formatRupiah(data.summary.totalGatewayFee)}
               </div>
             </div>
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4">
               <div className="text-xs text-[#5A6B62]">Hak Penitip</div>
               <div className="text-xl font-bold text-[#5A6B62] mt-1">
                 -{formatRupiah(data.summary.totalConsignorShare)}
               </div>
             </div>
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4">
               <div className="text-xs text-[#5A6B62]">Pendapatan Bersih Kantin</div>
-              <div className="text-xl font-bold text-[#2FA36B] mt-1">
+              <div className="text-xl font-bold text-[#24A879] mt-1">
                 {formatRupiah(data.summary.netRevenue)}
               </div>
             </div>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
               <h2 className="font-bold text-sm">Penjualan per Kategori</h2>
               <div className="divide-y divide-[#E1E4DC] text-sm">
                 {data.byCategory.map((c) => (
@@ -120,7 +120,7 @@ export function AdminReportsClient({ defaultDate }: { defaultDate: string }) {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+            <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
               <h2 className="font-bold text-sm">Penjualan per Produk</h2>
               <div className="divide-y divide-[#E1E4DC] text-sm">
                 {data.byProduct.map((p) => (

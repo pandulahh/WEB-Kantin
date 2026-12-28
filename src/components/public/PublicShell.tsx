@@ -53,9 +53,9 @@ export function PublicShell({
     mounted && totalCount > 0 && pathname !== "/keranjang" && pathname !== "/checkout";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#26332C]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8EE] text-[#29352F]">
       {/* Floating Island Navbar */}
-      <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-[max(12px,env(safe-area-inset-top))] pb-3 bg-gradient-to-b from-[#FFF8EC] via-[#FFF8EC]/95 to-transparent pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-[max(12px,env(safe-area-inset-top))] pb-3 bg-gradient-to-b from-[#FFF8EE] via-[#FFF8EE]/95 to-transparent pointer-events-none">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
           {/* Mobile unified island + Desktop Left Pill (Logo & Status) */}
           <motion.div
@@ -69,7 +69,7 @@ export function PublicShell({
                   }
             }
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className="pointer-events-auto flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto rounded-full bg-[#176B45] text-white border border-[#176B45] shadow-[0_8px_24px_rgba(23,107,69,0.18)] px-3.5 sm:px-4"
+            className="pointer-events-auto flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto rounded-[12px] bg-[#145A45] text-white border border-[#145A45] shadow-[0_8px_24px_rgba(20,90,69,0.18)] px-3.5 sm:px-4"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Link
@@ -79,19 +79,19 @@ export function PublicShell({
                 <img
                   src="/images/smart-k-logo.svg"
                   alt="Logo SMART-K"
-                  className="w-8 h-8 rounded-[10px]"
+                  className="w-8 h-8 rounded-[12px]"
                 />
                 <span className="text-base sm:text-lg font-bold">SMART-K</span>
               </Link>
 
-              {/* Canteen status indicator */}
+              {/* Canteen status indicator (clean inline text, no box) */}
               <div
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-white/15 text-[#FFF8EC] border border-white/15 truncate"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FFF8EE]/90 truncate"
                 title={canteenStatus.todayHoursLabel}
               >
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${
-                    canteenStatus.isOpen ? "bg-[#2FA36B]" : "bg-[#F5B942]"
+                    canteenStatus.isOpen ? "bg-[#24A879]" : "bg-[#FFD166]"
                   }`}
                   aria-hidden="true"
                 />
@@ -103,16 +103,16 @@ export function PublicShell({
             <Link
               href="/keranjang"
               aria-label={`Keranjang belanja, ${totalCount} item`}
-              className="sm:hidden relative inline-flex items-center gap-2 rounded-full bg-[#FF9F43] text-[#26332C] px-3 py-1.5 min-h-[38px] text-sm font-bold shrink-0"
+              className="sm:hidden relative inline-flex items-center gap-2 rounded-[12px] bg-[#FF784F] text-[#29352F] px-3 py-1.5 min-h-[38px] text-sm font-bold shrink-0"
             >
               <ShoppingBag className="w-4 h-4" strokeWidth={1.75} />
-              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#26332C] text-white text-xs font-bold">
+              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-[12px] bg-[#29352F] text-white text-xs font-bold">
                 {totalCount}
               </span>
             </Link>
           </motion.div>
 
-          {/* Desktop Center Floating Island Links */}
+          {/* Desktop Center Floating Pill Links */}
           <motion.nav
             aria-label="Navigasi utama"
             initial={false}
@@ -125,7 +125,7 @@ export function PublicShell({
                   }
             }
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className="pointer-events-auto hidden sm:flex items-center gap-1 rounded-full bg-[#176B45] border border-[#176B45] shadow-[0_8px_24px_rgba(23,107,69,0.18)] px-1.5"
+            className="pointer-events-auto hidden sm:flex items-center gap-1 rounded-[12px] bg-[#145A45] border border-[#145A45] shadow-[0_8px_24px_rgba(20,90,69,0.18)] px-1.5"
           >
             {navLinks.map((link) => {
               const active =
@@ -137,15 +137,15 @@ export function PublicShell({
                   key={link.href}
                   href={link.href}
                   prefetch={true}
-                  className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                    active ? "text-[#176B45]" : "text-white/90 hover:bg-white/15"
+                  className={`relative px-4 py-2 rounded-[12px] text-sm font-semibold transition-colors ${
+                    active ? "text-[#145A45]" : "text-white/90 hover:bg-white/15"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="desktop-nav-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-white shadow-xs"
+                      className="absolute inset-0 rounded-[12px] bg-white shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -158,7 +158,7 @@ export function PublicShell({
           <Link
             href="/keranjang"
             aria-label={`Keranjang belanja, ${totalCount} item`}
-            className="pointer-events-auto hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#176B45] text-white px-4 py-2.5 min-h-[46px] text-sm font-semibold shadow-[0_8px_24px_rgba(23,107,69,0.18)] hover:bg-[#176B45]/95 transition-colors shrink-0"
+            className="pointer-events-auto hidden sm:inline-flex items-center gap-2.5 rounded-[12px] bg-[#145A45] text-white px-4 py-2.5 min-h-[46px] text-sm font-semibold shadow-[0_8px_24px_rgba(20,90,69,0.18)] hover:bg-[#145A45]/95 transition-colors shrink-0"
           >
             <ShoppingBag className="w-4 h-4" strokeWidth={1.75} />
             <span>Keranjang</span>
@@ -167,7 +167,7 @@ export function PublicShell({
               initial={shouldReduce ? false : { scale: 0.65 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 450, damping: 18 }}
-              className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-[#FF9F43] text-[#26332C] text-xs font-bold"
+              className="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-[12px] bg-[#FFD166] text-[#29352F] text-xs font-bold"
             >
               {totalCount}
             </motion.span>
@@ -187,7 +187,7 @@ export function PublicShell({
             aria-live="polite"
             className="fixed top-20 inset-x-0 z-50 flex justify-center px-4 pointer-events-none"
           >
-            <div className="rounded-full bg-[#176B45] text-white px-5 py-2.5 text-sm font-semibold shadow-lg">
+            <div className="rounded-[12px] bg-[#145A45] text-white px-5 py-2.5 text-sm font-semibold shadow-lg">
               {lastToast}
             </div>
           </motion.div>
@@ -195,7 +195,7 @@ export function PublicShell({
       </AnimatePresence>
 
       {/* Main Content with smooth lightweight fade transition */}
-      <main className="flex-1 pt-24 sm:pt-28 pb-28 sm:pb-16">
+      <main className={`flex-1 pt-24 sm:pt-28 ${showFloatingCartBar ? "pb-36" : "pb-24"} sm:pb-16`}>
         <motion.div
           key={pathname}
           initial={shouldReduce ? false : { opacity: 0 }}
@@ -211,7 +211,7 @@ export function PublicShell({
         <div className="sm:hidden fixed bottom-[76px] inset-x-4 z-30">
           <Link
             href="/keranjang"
-            className="flex items-center justify-between w-full rounded-full bg-[#FF9F43] text-[#26332C] px-5 py-3.5 min-h-[48px] font-bold text-sm shadow-[0_8px_24px_rgba(38,51,44,0.2)]"
+            className="flex items-center justify-between w-full rounded-[12px] bg-[#FF784F] text-[#29352F] px-5 py-3.5 min-h-[48px] font-bold text-sm shadow-[0_8px_24px_rgba(41,53,47,0.2)]"
           >
             <span>Lihat Keranjang • {totalCount} item</span>
             <span>{formatRupiah(totalAmount)}</span>
@@ -219,15 +219,15 @@ export function PublicShell({
         </div>
       )}
 
-      {/* Mobile Bottom Floating Navigation */}
+      {/* Mobile Bottom Floating Navigation (Beranda centered) */}
       <nav
         aria-label="Navigasi bawah mobile"
-        className="sm:hidden fixed bottom-3 inset-x-4 z-30 rounded-full bg-[#176B45] shadow-[0_6px_20px_rgba(23,107,69,0.25)] px-2 py-1 flex items-center justify-around pb-[max(4px,env(safe-area-inset-bottom))]"
+        className="sm:hidden fixed bottom-3 inset-x-4 z-30 rounded-[12px] bg-[#145A45] shadow-[0_6px_20px_rgba(20,90,69,0.25)] px-1.5 py-1 grid grid-cols-5 items-center pb-[max(4px,env(safe-area-inset-bottom))]"
       >
         {[
-          { href: "/", label: "Beranda", Icon: Home },
           { href: "/menu", label: "Menu", Icon: UtensilsCrossed },
           { href: "/pengelola", label: "Pengelola", Icon: UserCheck },
+          { href: "/", label: "Beranda", Icon: Home },
           { href: "/titip-jualan", label: "Titip", Icon: Store },
           { href: "/tentang", label: "Tentang", Icon: Info },
         ].map(({ href, label, Icon }) => {
@@ -239,15 +239,15 @@ export function PublicShell({
             <Link
               key={href}
               href={href}
-              className={`relative flex flex-col items-center justify-center min-w-[52px] min-h-[44px] rounded-full px-2.5 text-[11px] font-semibold transition-colors ${
-                active ? "text-[#176B45]" : "text-white/85"
+              className={`relative flex flex-col items-center justify-center min-h-[44px] rounded-[12px] px-1 text-[11px] font-semibold transition-colors ${
+                active ? "text-[#145A45]" : "text-white/85"
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="mobile-nav-pill"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-white"
+                  className="absolute inset-0 rounded-[12px] bg-white"
                 />
               )}
               <Icon className="relative z-10 w-4 h-4 mb-0.5" strokeWidth={1.75} />
@@ -258,19 +258,19 @@ export function PublicShell({
       </nav>
 
       {/* Footer */}
-      <footer className="bg-[#176B45] text-[#FFF8EC] mt-auto">
+      <footer className="bg-[#145A45] text-[#FFF8EE] mt-auto">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12 grid gap-8 sm:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <img src="/images/smart-k-logo.svg" alt="Logo SMART-K" className="w-8 h-8 rounded-[10px]" />
+              <img src="/images/smart-k-logo.svg" alt="Logo SMART-K" className="w-8 h-8 rounded-[12px]" />
               <span className="text-lg font-bold tracking-tight text-white">SMART-K</span>
             </div>
-            <p className="text-sm text-[#FFF8EC]/85 leading-relaxed">
+            <p className="text-sm text-[#FFF8EE]/85 leading-relaxed">
               Pesan dari kelas, ambil tanpa antre. Pembayaran QRIS dinamis tanpa biaya layanan tambahan.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF9F43] mb-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFD166] mb-3">
               Jelajahi
             </h3>
             <ul className="space-y-2 text-sm">
@@ -307,13 +307,13 @@ export function PublicShell({
             </ul>
           </div>
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#FF9F43] mb-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFD166] mb-3">
               Jam Operasional
             </h3>
-            <p className="text-sm text-[#FFF8EC]/90">
+            <p className="text-sm text-[#FFF8EE]/90">
               Senin – Jumat, pukul {canteenStatus.buka} – {canteenStatus.tutup} WIB.
             </p>
-            <p className="text-xs text-[#FFF8EC]/75 mt-2">
+            <p className="text-xs text-[#FFF8EE]/75 mt-2">
               Sabtu, Minggu, dan hari libur nasional tutup.
             </p>
           </div>

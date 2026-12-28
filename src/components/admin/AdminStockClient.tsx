@@ -82,12 +82,12 @@ export function AdminStockClient() {
   return (
     <div className="space-y-6">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
           {msg}
         </div>
       )}
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <div className="px-4 py-3 border-b border-[#E1E4DC] text-sm font-bold">
           Stok Hari Ini ({tanggal})
         </div>
@@ -113,13 +113,13 @@ export function AdminStockClient() {
                 <td className="px-4 py-3 text-xs">{item.mode_stok}</td>
                 <td className="px-4 py-3 font-semibold">{item.stok_awal}</td>
                 <td className="px-4 py-3">{item.terjual}</td>
-                <td className="px-4 py-3 text-[#F5B942] font-semibold">{item.ditahan}</td>
-                <td className="px-4 py-3 font-bold text-[#2FA36B]">{item.tersedia}</td>
+                <td className="px-4 py-3 text-[#FFD166] font-semibold">{item.ditahan}</td>
+                <td className="px-4 py-3 font-bold text-[#24A879]">{item.tersedia}</td>
                 <td className="px-4 py-3">
                   <button
                     type="button"
                     onClick={() => adjust(item)}
-                    className="rounded-[8px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
+                    className="rounded-[12px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
                   >
                     Ubah Stok
                   </button>
@@ -130,7 +130,7 @@ export function AdminStockClient() {
         </table>
       </div>
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Riwayat Perubahan Stok Manual</h2>
         {logs.length === 0 ? (
           <p className="text-xs text-[#5A6B62]">Belum ada perubahan stok manual.</p>

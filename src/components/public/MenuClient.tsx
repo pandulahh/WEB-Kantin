@@ -26,6 +26,7 @@ export function MenuClient({
   const initialCat = searchParams.get("kategori") || "semua";
 
   const [selectedSlug, setSelectedSlug] = useState(initialCat);
+  const [priceFilter, setPriceFilter] = useState<"all" | "under10" | "over10">("all");
   const [search, setSearch] = useState("");
   const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -52,6 +53,11 @@ export function MenuClient({
     if (selectedSlug !== "semua") {
       list = list.filter((p) => p.category_slug === selectedSlug);
     }
+    if (priceFilter === "under10") {
+      list = list.filter((p) => p.harga <= 10000);
+    } else if (priceFilter === "over10") {
+      list = list.filter((p) => p.harga > 10000);
+    }
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(
@@ -62,69 +68,82 @@ export function MenuClient({
       );
     }
     return list;
-  }, [products, selectedSlug, search]);
+  }, [products, selectedSlug, priceFilter, search]);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
-      {/* Clean Centered Search & Category Filter Header (inspired by reference, zero overlap) */}
-      <div className="flex flex-col items-center text-center space-y-4 pt-1">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-5">
+      {/* Compact Centered Search & Category Filter Header */}
+      <div className="flex flex-col items-center text-center space-y-3 pt-1">
         <div>
-          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#26332C]">
+          <h1 className="text-[24px] sm:text-[30px] font-bold tracking-tight text-[#29352F]">
             Menu Kantin
           </h1>
-          <p className="text-xs sm:text-sm text-[#5A6B62] mt-1">
-            {canteenStatus.statusLabel} • Jam operasional hari ini: {canteenStatus.todayHoursLabel}
+          <p className="text-xs text-[#5A6B62] mt-0.5">
+            {canteenStatus.statusLabel} • Jam hari ini: {canteenStatus.todayHoursLabel}
           </p>
         </div>
 
-        {/* Centered Search Input */}
-        <div className="relative w-full max-w-[520px]">
-          <Search
-            className="w-4 h-4 text-[#5A6B62] absolute left-4 top-1/2 -translate-y-1/2"
-            strokeWidth={1.75}
-          />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari menu makanan, camilan, atau alat tulis..."
-            aria-label="Cari menu"
-            className="w-full h-[46px] pl-11 pr-10 rounded-[14px] bg-white border border-[#26332C]/15 text-sm text-[#26332C] placeholder:text-[#5A6B62]"
-          />
-          {search && (
-            <button
-              type="button"
-              aria-label="Hapus pencarian"
-              onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-[#FFF8EC]"
-            >
-              <X className="w-4 h-4 text-[#5A6B62]" />
-            </button>
-          )}
+        {/* Compact Search Input + Price Filter */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2 w-full max-w-[600px]">
+          <div className="relative flex-1">
+            <Search
+              className="w-4 h-4 text-[#5A6B62] absolute left-3.5 top-1/2 -translate-y-1/2"
+              strokeWidth={1.75}
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari menu..."
+              aria-label="Cari menu"
+              className="w-full h-[40px] pl-10 pr-9 rounded-[12px] bg-white border border-[#29352F]/15 text-xs sm:text-sm text-[#29352F] placeholder:text-[#5A6B62]"
+            />
+            {search && (
+              <button
+                type="button"
+                aria-label="Hapus pencarian"
+                onClick={() => setSearch("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[12px] hover:bg-[#FFF8EE]"
+              >
+                <X className="w-3.5 h-3.5 text-[#5A6B62]" />
+              </button>
+            )}
+          </div>
+
+          <select
+            aria-label="Filter harga"
+            value={priceFilter}
+            onChange={(e) => setPriceFilter(e.target.value as "all" | "under10" | "over10")}
+            className="h-[40px] px-3 rounded-[12px] bg-white border border-[#29352F]/15 text-xs font-semibold text-[#29352F] shrink-0"
+          >
+            <option value="all">Semua Harga</option>
+            <option value="under10">≤ Rp 10.000</option>
+            <option value="over10">&gt; Rp 10.000</option>
+          </select>
         </div>
 
-        {/* Centered Category Chips */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 w-full overflow-x-auto no-scrollbar py-1">
+        {/* Compact Category Chips */}
+        <div className="flex items-center justify-start sm:justify-center gap-1.5 w-full overflow-x-auto no-scrollbar py-0.5">
           <button
             ref={(el) => {
               chipRefs.current["semua"] = el;
             }}
             type="button"
             onClick={() => handleSelectCategory("semua")}
-            className={`relative inline-flex items-center gap-2 rounded-full px-4 h-[42px] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
+            className={`relative inline-flex items-center gap-1.5 rounded-[12px] px-3.5 h-[36px] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
               selectedSlug === "semua"
                 ? "text-white"
-                : "bg-white text-[#26332C] border border-[#26332C]/15 hover:bg-[#FFF8EC]"
+                : "bg-white text-[#29352F] border border-[#29352F]/15 hover:bg-[#FFF8EE]"
             }`}
           >
             {selectedSlug === "semua" && (
               <motion.span
                 layoutId="menu-cat-pill"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                className="absolute inset-0 rounded-full bg-[#176B45]"
+                className="absolute inset-0 rounded-[12px] bg-[#145A45]"
               />
             )}
-            <CategoryIcon name="grid" className="relative z-10 w-4 h-4" />
+            <CategoryIcon name="grid" className="relative z-10 w-3.5 h-3.5" />
             <span className="relative z-10">Semua</span>
           </button>
 
@@ -138,20 +157,20 @@ export function MenuClient({
                 }}
                 type="button"
                 onClick={() => handleSelectCategory(cat.slug)}
-                className={`relative inline-flex items-center gap-2 rounded-full px-4 h-[42px] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative inline-flex items-center gap-1.5 rounded-[12px] px-3.5 h-[36px] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? "text-white"
-                    : "bg-white text-[#26332C] border border-[#26332C]/15 hover:bg-[#FFF8EC]"
+                    : "bg-white text-[#29352F] border border-[#29352F]/15 hover:bg-[#FFF8EE]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="menu-cat-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#176B45]"
+                    className="absolute inset-0 rounded-[12px] bg-[#145A45]"
                   />
                 )}
-                <CategoryIcon name={cat.ikon} className="relative z-10 w-4 h-4" />
+                <CategoryIcon name={cat.ikon} className="relative z-10 w-3.5 h-3.5" />
                 <span className="relative z-10">{cat.nama}</span>
               </button>
             );
@@ -159,9 +178,9 @@ export function MenuClient({
         </div>
       </div>
 
-      {/* Product Grid or Friendly Empty State (KAT-11) */}
+      {/* Product Grid (compact 2-col mobile, 3-col tablet, 4-col desktop, 5-col xl) */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 items-stretch">
           {filteredProducts.map((p, idx) => (
             <ScrollRevealSection
               key={p.id}
@@ -173,11 +192,11 @@ export function MenuClient({
           ))}
         </div>
       ) : (
-        <div className="rounded-[28px] bg-[#FFFFFF] border border-[#176B45]/12 p-8 sm:p-12 text-center space-y-3">
-          <div className="w-14 h-14 rounded-full bg-[#F5EDE0] mx-auto flex items-center justify-center">
-            <Clock className="w-7 h-7 text-[#176B45]" strokeWidth={1.75} />
+        <div className="rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 p-8 sm:p-12 text-center space-y-3">
+          <div className="w-14 h-14 rounded-[12px] bg-[#FFF8EE] mx-auto flex items-center justify-center">
+            <Clock className="w-7 h-7 text-[#145A45]" strokeWidth={1.75} />
           </div>
-          <h3 className="text-lg font-bold text-[#176B45]">Menu belum tersedia</h3>
+          <h3 className="text-lg font-bold text-[#145A45]">Menu belum tersedia</h3>
           <p className="text-sm text-[#5A6B62] max-w-md mx-auto">
             {search
               ? `Tidak ditemukan produk dengan kata kunci "${search}".`
@@ -190,7 +209,7 @@ export function MenuClient({
                 setSearch("");
                 handleSelectCategory("semua");
               }}
-              className="inline-flex items-center justify-center rounded-full bg-[#FFF8EC] text-[#176B45] px-5 h-[44px] text-sm font-bold"
+              className="inline-flex items-center justify-center rounded-[12px] bg-[#FFF8EE] text-[#145A45] px-5 h-[44px] text-sm font-bold"
             >
               Tampilkan semua menu
             </button>

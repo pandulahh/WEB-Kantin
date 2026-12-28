@@ -60,12 +60,12 @@ export function AdminSettingsClient() {
   return (
     <div className="space-y-6">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
           {msg}
         </div>
       )}
 
-      <form onSubmit={save} className="bg-white border border-[#E1E4DC] rounded-[10px] p-5 space-y-4 max-w-2xl">
+      <form onSubmit={save} className="bg-white border border-[#E1E4DC] rounded-[12px] p-5 space-y-4 max-w-2xl">
         <div className="grid gap-3.5 sm:grid-cols-2">
           {fields.map((f) => (
             <div key={f.key}>
@@ -74,7 +74,7 @@ export function AdminSettingsClient() {
                 type="text"
                 value={settings[f.key] || ""}
                 onChange={(e) => setSettings({ ...settings, [f.key]: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
           ))}
@@ -85,7 +85,7 @@ export function AdminSettingsClient() {
           <select
             value={settings.show_consignor_label || "true"}
             onChange={(e) => setSettings({ ...settings, show_consignor_label: e.target.value })}
-            className="h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+            className="h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
           >
             <option value="true">Ya, tampilkan &quot;Titipan oleh [nama]&quot;</option>
             <option value="false">Sembunyikan</option>
@@ -98,20 +98,20 @@ export function AdminSettingsClient() {
             rows={2}
             value={settings.refund_policy || ""}
             onChange={(e) => setSettings({ ...settings, refund_policy: e.target.value })}
-            className="w-full p-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+            className="w-full p-3 rounded-[12px] border border-[#E1E4DC] text-sm"
           />
         </div>
 
         <button
           type="submit"
-          className="rounded-[8px] bg-[#176B45] text-white px-6 h-10 text-sm font-semibold"
+          className="rounded-[12px] bg-[#145A45] text-white px-6 h-10 text-sm font-semibold"
         >
           Simpan Pengaturan
         </button>
       </form>
 
       {/* Email Logs Outbox */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Log Pengiriman Email (email_logs)</h2>
         {emailLogs.length === 0 ? (
           <p className="text-xs text-[#5A6B62]">Belum ada email terkirim.</p>

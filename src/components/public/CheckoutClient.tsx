@@ -73,7 +73,7 @@ export function CheckoutClient({
   if (!mounted) {
     return (
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6">
-        <div className="h-80 rounded-[28px] bg-[#F5EDE0] animate-pulse" />
+        <div className="h-80 rounded-[12px] bg-[#FFF8EE] animate-pulse" />
       </div>
     );
   }
@@ -82,12 +82,12 @@ export function CheckoutClient({
     return (
       <div className="max-w-[760px] mx-auto px-4 sm:px-6">
         <StepIndicator current={3} />
-        <div className="rounded-[28px] bg-[#FFFFFF] p-8 text-center space-y-4">
-          <h1 className="text-2xl font-bold text-[#176B45]">Keranjang kosong</h1>
+        <div className="rounded-[12px] bg-[#FFFFFF] p-8 text-center space-y-4">
+          <h1 className="text-2xl font-bold text-[#145A45]">Keranjang kosong</h1>
           <p className="text-sm text-[#5A6B62]">Pilih menu dulu sebelum melanjutkan ke checkout.</p>
           <Link
             href="/menu"
-            className="inline-flex items-center justify-center rounded-full bg-[#FF9F43] text-[#176B45] px-6 h-[48px] font-bold"
+            className="inline-flex items-center justify-center rounded-[12px] bg-[#FF784F] text-[#145A45] px-6 h-[48px] font-bold"
           >
             Pilih Menu
           </Link>
@@ -163,14 +163,14 @@ export function CheckoutClient({
   return (
     <div className="max-w-[1040px] mx-auto px-4 sm:px-6">
       <StepIndicator current={3} />
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#176B45] mb-6">Checkout Pesanan</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold text-[#145A45] mb-6">Checkout Pesanan</h1>
 
       <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-12 items-start">
         {/* Left: Form */}
-        <div className="lg:col-span-7 rounded-[24px] bg-[#FFFFFF] border border-[#176B45]/12 p-5 sm:p-7 space-y-5">
+        <div className="lg:col-span-7 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 p-5 sm:p-7 space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="co-nama" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-nama" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Nama Lengkap *
               </label>
               <input
@@ -180,12 +180,12 @@ export function CheckoutClient({
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
                 placeholder="Contoh: Budi Santoso"
-                className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+                className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
               />
             </div>
 
             <div>
-              <label htmlFor="co-kelas" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-kelas" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Kelas / Jabatan *
               </label>
               <input
@@ -195,14 +195,14 @@ export function CheckoutClient({
                 value={kelas}
                 onChange={(e) => setKelas(e.target.value)}
                 placeholder="Contoh: XI-IPA 2 / Guru"
-                className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+                className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="co-email" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-email" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Email (untuk nota otomatis) *
               </label>
               <input
@@ -215,15 +215,15 @@ export function CheckoutClient({
                   validateEmailInline(e.target.value);
                 }}
                 placeholder="nama@email.com"
-                className={`w-full h-[48px] px-4 rounded-[14px] bg-white border text-sm ${
-                  emailError ? "border-[#B3261E]" : "border-[#176B45]/20"
+                className={`w-full h-[48px] px-4 rounded-[12px] bg-white border text-sm ${
+                  emailError ? "border-[#B3261E]" : "border-[#145A45]/20"
                 }`}
               />
               {emailError && <p className="text-xs font-semibold text-[#B3261E] mt-1">{emailError}</p>}
             </div>
 
             <div>
-              <label htmlFor="co-wa" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-wa" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Nomor WhatsApp (opsional)
               </label>
               <input
@@ -232,7 +232,7 @@ export function CheckoutClient({
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 placeholder="08xxxxxxxxxx"
-                className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+                className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
               />
             </div>
           </div>
@@ -240,7 +240,7 @@ export function CheckoutClient({
           {/* Pickup Date & Slot (CO-02, CO-03) */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="co-tanggal" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-tanggal" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Tanggal Pengambilan *
               </label>
               {allPreorderable ? (
@@ -248,7 +248,7 @@ export function CheckoutClient({
                   id="co-tanggal"
                   value={tanggalAmbil}
                   onChange={(e) => setTanggalAmbil(e.target.value)}
-                  className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+                  className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
                 >
                   {canteenStatus.isOpen && (
                     <option value={canteenStatus.dateStr}>Hari ini ({canteenStatus.dateStr})</option>
@@ -260,7 +260,7 @@ export function CheckoutClient({
                   ))}
                 </select>
               ) : (
-                <div className="h-[48px] px-4 rounded-[14px] bg-[#F5EDE0]/60 border border-[#176B45]/15 flex items-center gap-2 text-sm font-semibold text-[#176B45]">
+                <div className="h-[48px] px-4 rounded-[12px] bg-[#FFF8EE]/60 border border-[#145A45]/15 flex items-center gap-2 text-sm font-semibold text-[#145A45]">
                   <Calendar className="w-4 h-4 shrink-0" />
                   <span>Hari ini ({canteenStatus.dateStr})</span>
                 </div>
@@ -273,14 +273,14 @@ export function CheckoutClient({
             </div>
 
             <div>
-              <label htmlFor="co-waktu" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+              <label htmlFor="co-waktu" className="block text-sm font-semibold text-[#145A45] mb-1.5">
                 Waktu Ambil *
               </label>
               <select
                 id="co-waktu"
                 value={waktuAmbil}
                 onChange={(e) => setWaktuAmbil(e.target.value)}
-                className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+                className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
               >
                 {pickupSlots.map((slot) => (
                   <option key={slot.id} value={slot.nama}>
@@ -292,7 +292,7 @@ export function CheckoutClient({
           </div>
 
           <div>
-            <label htmlFor="co-catatan" className="block text-sm font-semibold text-[#176B45] mb-1.5">
+            <label htmlFor="co-catatan" className="block text-sm font-semibold text-[#145A45] mb-1.5">
               Catatan Pesanan (opsional)
             </label>
             <textarea
@@ -301,38 +301,38 @@ export function CheckoutClient({
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
               placeholder="Misal: diambil perwakilan kelas"
-              className="w-full p-3.5 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+              className="w-full p-3.5 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
             />
           </div>
 
           {/* Remember profile (UX-07) */}
-          <label className="flex items-center gap-2.5 text-sm text-[#176B45] cursor-pointer">
+          <label className="flex items-center gap-2.5 text-sm text-[#145A45] cursor-pointer">
             <input
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="w-4 h-4 accent-[#176B45]"
+              className="w-4 h-4 accent-[#145A45]"
             />
             <span>Ingat nama, kelas, dan email di perangkat ini untuk pesanan berikutnya</span>
           </label>
         </div>
 
         {/* Right: Order Summary & Payment CTA */}
-        <aside className="lg:col-span-5 rounded-[24px] bg-[#FFFFFF] border border-[#176B45]/12 p-6 space-y-5 sticky top-28">
-          <h2 className="text-xl font-bold text-[#176B45]">Ringkasan Pesanan</h2>
+        <aside className="lg:col-span-5 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 p-6 space-y-5 sticky top-28">
+          <h2 className="text-xl font-bold text-[#145A45]">Ringkasan Pesanan</h2>
 
-          <ul className="divide-y divide-[#176B45]/10 text-sm">
+          <ul className="divide-y divide-[#145A45]/10 text-sm">
             {items.map((i) => {
               const price = productMap.get(i.productId)?.harga ?? i.harga;
               return (
                 <li key={i.productId} className="py-2.5 flex justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-[#176B45]">
+                    <div className="font-semibold text-[#145A45]">
                       {i.qty}× {i.nama}
                     </div>
                     {i.catatan && <div className="text-xs text-[#5A6B62]">{i.catatan}</div>}
                   </div>
-                  <div className="font-semibold text-[#176B45] shrink-0">
+                  <div className="font-semibold text-[#145A45] shrink-0">
                     {formatRupiah(price * i.qty)}
                   </div>
                 </li>
@@ -340,34 +340,34 @@ export function CheckoutClient({
             })}
           </ul>
 
-          <div className="border-t border-[#176B45]/15 pt-4 flex items-baseline justify-between">
-            <span className="font-bold text-[#176B45]">Total Pembayaran</span>
+          <div className="border-t border-[#145A45]/15 pt-4 flex items-baseline justify-between">
+            <span className="font-bold text-[#145A45]">Total Pembayaran</span>
             <div className="text-right">
-              <div className="text-2xl font-bold text-[#176B45]">{formatRupiah(total)}</div>
-              <div className="text-xs font-semibold text-[#2FA36B]">Tanpa biaya layanan</div>
+              <div className="text-2xl font-bold text-[#145A45]">{formatRupiah(total)}</div>
+              <div className="text-xs font-semibold text-[#24A879]">Tanpa biaya layanan</div>
             </div>
           </div>
 
-          <div className="rounded-[14px] bg-white/80 border border-[#176B45]/10 p-3 text-xs text-[#5A6B62] leading-relaxed">
-            <div className="font-semibold text-[#176B45] mb-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#2FA36B]" />
+          <div className="rounded-[12px] bg-white/80 border border-[#145A45]/10 p-3 text-xs text-[#5A6B62] leading-relaxed">
+            <div className="font-semibold text-[#145A45] mb-1 flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#24A879]" />
               <span>Kebijakan Pesanan & Refund</span>
             </div>
             {refundPolicy}
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-[#176B45] cursor-pointer">
+          <label className="flex items-start gap-2.5 text-xs text-[#145A45] cursor-pointer">
             <input
               type="checkbox"
               checked={agreePolicy}
               onChange={(e) => setAgreePolicy(e.target.checked)}
-              className="w-4 h-4 mt-0.5 accent-[#176B45]"
+              className="w-4 h-4 mt-0.5 accent-[#145A45]"
             />
             <span>Saya menyetujui ringkasan pesanan dan kebijakan SMART-K.</span>
           </label>
 
           {submitError && (
-            <div className="flex items-start gap-2 rounded-[14px] bg-[#B3261E]/10 px-3.5 py-3 text-xs font-semibold text-[#B3261E]">
+            <div className="flex items-start gap-2 rounded-[12px] bg-[#B3261E]/10 px-3.5 py-3 text-xs font-semibold text-[#B3261E]">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{submitError}</span>
             </div>
@@ -376,7 +376,7 @@ export function CheckoutClient({
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FF9F43] text-[#176B45] h-[48px] font-bold text-base hover:brightness-95 disabled:opacity-60 transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#FF784F] text-[#145A45] h-[48px] font-bold text-base hover:brightness-95 disabled:opacity-60 transition-all"
           >
             <Lock className="w-4 h-4" strokeWidth={2} />
             <span>{loading ? "Membuat QRIS..." : "Bayar dengan QRIS"}</span>

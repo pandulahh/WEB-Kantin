@@ -180,7 +180,7 @@ export function AdminManagersClient() {
   return (
     <div className="space-y-4">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
           {msg}
         </div>
       )}
@@ -192,7 +192,7 @@ export function AdminManagersClient() {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#176B45] text-white px-4 h-10 text-sm font-semibold shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#145A45] text-white px-4 h-10 text-sm font-semibold shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Pengelola</span>
@@ -202,7 +202,7 @@ export function AdminManagersClient() {
       {showForm && (
         <form
           onSubmit={handleSave}
-          className="bg-white border border-[#E1E4DC] rounded-[10px] p-5 space-y-4 max-w-2xl"
+          className="bg-white border border-[#E1E4DC] rounded-[12px] p-5 space-y-4 max-w-2xl"
         >
           <h2 className="font-bold text-base">
             {editingId ? "Edit Profil Pengelola" : "Tambah Pengelola Baru"}
@@ -216,7 +216,7 @@ export function AdminManagersClient() {
                 required
                 value={form.nama}
                 onChange={(e) => setForm({ ...form, nama: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -227,7 +227,7 @@ export function AdminManagersClient() {
                 value={form.jabatan}
                 onChange={(e) => setForm({ ...form, jabatan: e.target.value })}
                 placeholder="Misal: Kasir & Penyiapan Pesanan"
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -237,7 +237,7 @@ export function AdminManagersClient() {
                 required
                 value={form.shift_mulai}
                 onChange={(e) => setForm({ ...form, shift_mulai: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -247,7 +247,7 @@ export function AdminManagersClient() {
                 required
                 value={form.shift_selesai}
                 onChange={(e) => setForm({ ...form, shift_selesai: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm"
               />
             </div>
             <div>
@@ -257,7 +257,7 @@ export function AdminManagersClient() {
                 onChange={(e) =>
                   setForm({ ...form, status_manual: e.target.value as ManagerStatusMode })
                 }
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
               >
                 {Object.entries(STATUS_MODE_LABELS).map(([k, label]) => (
                   <option key={k} value={k}>
@@ -271,7 +271,7 @@ export function AdminManagersClient() {
               <select
                 value={form.pengganti_id}
                 onChange={(e) => setForm({ ...form, pengganti_id: e.target.value })}
-                className="w-full h-10 px-3 rounded-[8px] border border-[#E1E4DC] text-sm bg-white"
+                className="w-full h-10 px-3 rounded-[12px] border border-[#E1E4DC] text-sm bg-white"
               >
                 <option value="">Tidak ada pengganti</option>
                 {managers
@@ -295,9 +295,9 @@ export function AdminManagersClient() {
                     key={d.id}
                     type="button"
                     onClick={() => toggleDay(d.id)}
-                    className={`px-3 h-8 rounded-[8px] text-xs font-semibold border ${
+                    className={`px-3 h-8 rounded-[12px] text-xs font-semibold border ${
                       selected
-                        ? "bg-[#176B45] text-white border-[#176B45]"
+                        ? "bg-[#145A45] text-white border-[#145A45]"
                         : "bg-white text-[#5A6B62] border-[#E1E4DC]"
                     }`}
                   >
@@ -314,12 +314,12 @@ export function AdminManagersClient() {
               rows={2}
               value={form.deskripsi}
               onChange={(e) => setForm({ ...form, deskripsi: e.target.value })}
-              className="w-full p-3 rounded-[8px] border border-[#E1E4DC] text-sm"
+              className="w-full p-3 rounded-[12px] border border-[#E1E4DC] text-sm"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <label className="inline-flex items-center gap-2 rounded-[8px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer">
+            <label className="inline-flex items-center gap-2 rounded-[12px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>Unggah Foto Profil</span>
               <input
@@ -333,7 +333,7 @@ export function AdminManagersClient() {
               />
             </label>
             {form.foto_url && (
-              <img src={form.foto_url} alt="Preview" className="w-10 h-10 rounded-full object-cover" />
+              <img src={form.foto_url} alt="Preview" className="w-10 h-10 rounded-[12px] object-cover" />
             )}
             <label className="flex items-center gap-2 text-xs font-semibold">
               <input
@@ -348,14 +348,14 @@ export function AdminManagersClient() {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-[8px] bg-[#176B45] text-white px-5 h-10 text-sm font-semibold"
+              className="rounded-[12px] bg-[#145A45] text-white px-5 h-10 text-sm font-semibold"
             >
               Simpan Profil
             </button>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-[8px] border border-[#E1E4DC] px-4 h-10 text-sm font-semibold"
+              className="rounded-[12px] border border-[#E1E4DC] px-4 h-10 text-sm font-semibold"
             >
               Batal
             </button>
@@ -363,7 +363,7 @@ export function AdminManagersClient() {
         </form>
       )}
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F5F6F3] border-b border-[#E1E4DC] text-xs uppercase text-[#5A6B62]">
             <tr>
@@ -381,9 +381,9 @@ export function AdminManagersClient() {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2.5">
                     {m.foto_url ? (
-                      <img src={m.foto_url} alt={m.nama} className="w-9 h-9 rounded-full object-cover" />
+                      <img src={m.foto_url} alt={m.nama} className="w-9 h-9 rounded-[12px] object-cover" />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-[#F5EDE0] flex items-center justify-center font-bold text-xs">
+                      <div className="w-9 h-9 rounded-[12px] bg-[#FFF8EE] flex items-center justify-center font-bold text-xs">
                         {m.nama.slice(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -391,7 +391,7 @@ export function AdminManagersClient() {
                       <div className="font-semibold">{m.nama}</div>
                       <div className="text-xs text-[#5A6B62]">{m.jabatan}</div>
                       {m.pengganti && (
-                        <div className="text-[11px] text-[#F5B942]">Pengganti: {m.pengganti.nama}</div>
+                        <div className="text-[11px] text-[#FFD166]">Pengganti: {m.pengganti.nama}</div>
                       )}
                     </div>
                   </div>
@@ -401,7 +401,7 @@ export function AdminManagersClient() {
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`rounded-[6px] px-2 py-0.5 text-xs font-bold ${
+                    className={`rounded-[12px] px-2 py-0.5 text-xs font-bold ${
                       m.resolved_status === "SEDANG_BERTUGAS"
                         ? "bg-[#DCFCE7] text-[#166534]"
                         : m.resolved_status === "AKAN_BERTUGAS"
@@ -420,7 +420,7 @@ export function AdminManagersClient() {
                     onChange={(e) =>
                       quickPatch(m.id, { status_manual: e.target.value as ManagerStatusMode })
                     }
-                    className="h-8 px-2 rounded-[6px] border border-[#E1E4DC] text-xs bg-white"
+                    className="h-8 px-2 rounded-[12px] border border-[#E1E4DC] text-xs bg-white"
                   >
                     {Object.entries(STATUS_MODE_LABELS).map(([k, label]) => (
                       <option key={k} value={k}>
@@ -441,14 +441,14 @@ export function AdminManagersClient() {
                     <button
                       type="button"
                       onClick={() => openEdit(m)}
-                      className="p-1.5 rounded-[6px] border border-[#E1E4DC] hover:bg-[#F5F6F3]"
+                      className="p-1.5 rounded-[12px] border border-[#E1E4DC] hover:bg-[#F5F6F3]"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(m)}
-                      className="p-1.5 rounded-[6px] border border-[#B3261E]/30 text-[#B3261E] hover:bg-[#FEE2E2]"
+                      className="p-1.5 rounded-[12px] border border-[#B3261E]/30 text-[#B3261E] hover:bg-[#FEE2E2]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

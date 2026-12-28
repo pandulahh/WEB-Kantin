@@ -74,29 +74,29 @@ export default async function AdminDashboardPage() {
       <div className="space-y-6">
         {/* 4 Summary Cards (design.md B3) */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4">
+          <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4">
             <div className="text-xs font-semibold text-[#5A6B62]">Pesanan Hari Ini</div>
-            <div className="text-2xl font-bold text-[#26332C] mt-1">{paidOrders.length}</div>
+            <div className="text-2xl font-bold text-[#29352F] mt-1">{paidOrders.length}</div>
             <div className="text-xs text-[#5A6B62] mt-1">Total masuk: {todayOrders.length}</div>
           </div>
 
-          <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4">
+          <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4">
             <div className="text-xs font-semibold text-[#5A6B62]">Pendapatan Hari Ini</div>
-            <div className="text-2xl font-bold text-[#26332C] mt-1">{formatRupiah(todayRevenue)}</div>
-            <div className="text-xs text-[#2FA36B] mt-1">Pesanan terbayar</div>
+            <div className="text-2xl font-bold text-[#29352F] mt-1">{formatRupiah(todayRevenue)}</div>
+            <div className="text-xs text-[#24A879] mt-1">Pesanan terbayar</div>
           </div>
 
-          <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4">
+          <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4">
             <div className="text-xs font-semibold text-[#5A6B62]">Menunggu Diproses</div>
-            <div className="text-2xl font-bold text-[#F5B942] mt-1">{waitingProcessCount}</div>
-            <Link href="/admin/pesanan" className="text-xs font-semibold text-[#176B45] hover:underline mt-1 inline-block">
+            <div className="text-2xl font-bold text-[#FFD166] mt-1">{waitingProcessCount}</div>
+            <Link href="/admin/pesanan" className="text-xs font-semibold text-[#145A45] hover:underline mt-1 inline-block">
               Buka antrean pesanan →
             </Link>
           </div>
 
-          <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4">
+          <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4">
             <div className="text-xs font-semibold text-[#5A6B62]">Stok Menipis & Titipan</div>
-            <div className="text-2xl font-bold text-[#26332C] mt-1">
+            <div className="text-2xl font-bold text-[#29352F] mt-1">
               {lowStockItems.length} <span className="text-sm font-normal text-[#5A6B62]">produk</span>
             </div>
             <div className="text-xs text-[#5A6B62] mt-1">
@@ -107,10 +107,10 @@ export default async function AdminDashboardPage() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Recent Orders */}
-          <div className="lg:col-span-8 rounded-[10px] bg-white border border-[#E1E4DC] overflow-hidden">
+          <div className="lg:col-span-8 rounded-[12px] bg-white border border-[#E1E4DC] overflow-hidden">
             <div className="px-4 py-3 border-b border-[#E1E4DC] flex items-center justify-between">
-              <h2 className="font-bold text-sm text-[#26332C]">Pesanan Terbaru Hari Ini</h2>
-              <Link href="/admin/pesanan" className="text-xs font-semibold text-[#176B45] hover:underline">
+              <h2 className="font-bold text-sm text-[#29352F]">Pesanan Terbaru Hari Ini</h2>
+              <Link href="/admin/pesanan" className="text-xs font-semibold text-[#145A45] hover:underline">
                 Lihat semua
               </Link>
             </div>
@@ -121,7 +121,7 @@ export default async function AdminDashboardPage() {
                 {todayOrders.slice(0, 8).map((o) => (
                   <div key={o.id} className="px-4 py-3 flex items-center justify-between gap-3 text-sm">
                     <div>
-                      <div className="font-semibold text-[#26332C]">
+                      <div className="font-semibold text-[#29352F]">
                         {o.kode} • {o.nama} ({o.kelas})
                       </div>
                       <div className="text-xs text-[#5A6B62]">
@@ -137,8 +137,8 @@ export default async function AdminDashboardPage() {
 
           {/* Top Products & Low Stock */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4 space-y-3">
-              <h2 className="font-bold text-sm text-[#26332C]">Produk Terlaris Hari Ini</h2>
+            <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4 space-y-3">
+              <h2 className="font-bold text-sm text-[#29352F]">Produk Terlaris Hari Ini</h2>
               {topProducts.length === 0 ? (
                 <p className="text-xs text-[#5A6B62]">Belum ada penjualan hari ini.</p>
               ) : (
@@ -153,21 +153,21 @@ export default async function AdminDashboardPage() {
               )}
             </div>
 
-            <div className="rounded-[10px] bg-white border border-[#E1E4DC] p-4 space-y-3">
+            <div className="rounded-[12px] bg-white border border-[#E1E4DC] p-4 space-y-3">
               <div className="flex justify-between items-center">
-                <h2 className="font-bold text-sm text-[#26332C]">Stok Menipis (≤ {lowThreshold})</h2>
-                <Link href="/admin/stok" className="text-xs font-semibold text-[#176B45] hover:underline">
+                <h2 className="font-bold text-sm text-[#29352F]">Stok Menipis (≤ {lowThreshold})</h2>
+                <Link href="/admin/stok" className="text-xs font-semibold text-[#145A45] hover:underline">
                   Kelola
                 </Link>
               </div>
               {lowStockItems.length === 0 ? (
-                <p className="text-xs text-[#2FA36B]">Semua stok aman.</p>
+                <p className="text-xs text-[#24A879]">Semua stok aman.</p>
               ) : (
                 <ul className="space-y-1.5 text-sm">
                   {lowStockItems.map((s) => (
                     <li key={s.id} className="flex justify-between text-xs">
                       <span>{s.nama}</span>
-                      <span className="font-bold text-[#F5B942]">Sisa {s.tersedia}</span>
+                      <span className="font-bold text-[#FFD166]">Sisa {s.tersedia}</span>
                     </li>
                   ))}
                 </ul>

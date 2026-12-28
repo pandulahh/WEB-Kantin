@@ -12,7 +12,7 @@ export function ParallaxHeroMedia({ children }: { children: React.ReactNode }) {
     offset: ["start start", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], shouldReduce ? [0, 0] : [0, 42]);
+  const rawY = useTransform(scrollYProgress, [0, 1], shouldReduce ? [0, 0] : [0, 40]);
   const y = useSpring(rawY, { stiffness: 110, damping: 24, mass: 0.6 });
 
   return (
@@ -39,10 +39,10 @@ export function ScrollRevealSection({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 28, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -59,7 +59,7 @@ export function ParallaxCollageContainer({ children }: { children: React.ReactNo
     offset: ["start end", "end start"],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], shouldReduce ? [0, 0] : [18, -18]);
+  const rawY = useTransform(scrollYProgress, [0, 1], shouldReduce ? [0, 0] : [16, -16]);
   const y = useSpring(rawY, { stiffness: 100, damping: 26, mass: 0.6 });
 
   return (

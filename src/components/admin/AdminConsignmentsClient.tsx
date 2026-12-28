@@ -131,13 +131,13 @@ export function AdminConsignmentsClient() {
   return (
     <div className="space-y-6">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold">
           {msg}
         </div>
       )}
 
       {/* Requests Queue */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Antrean Pengajuan Titip Jualan</h2>
         {requests.length === 0 ? (
           <p className="text-xs text-[#5A6B62]">Belum ada pengajuan masuk.</p>
@@ -165,21 +165,21 @@ export function AdminConsignmentsClient() {
                     <button
                       type="button"
                       onClick={() => approveRequest(r)}
-                      className="rounded-[8px] bg-[#176B45] text-white px-3 h-9 text-xs font-semibold"
+                      className="rounded-[12px] bg-[#145A45] text-white px-3 h-9 text-xs font-semibold"
                     >
                       Setujui
                     </button>
                     <button
                       type="button"
                       onClick={() => rejectOrRevise(r, ConsignStatus.REVISI)}
-                      className="rounded-[8px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold"
+                      className="rounded-[12px] border border-[#E1E4DC] px-3 h-9 text-xs font-semibold"
                     >
                       Revisi
                     </button>
                     <button
                       type="button"
                       onClick={() => rejectOrRevise(r, ConsignStatus.DITOLAK)}
-                      className="rounded-[8px] border border-[#B3261E]/30 text-[#B3261E] px-3 h-9 text-xs font-semibold"
+                      className="rounded-[12px] border border-[#B3261E]/30 text-[#B3261E] px-3 h-9 text-xs font-semibold"
                     >
                       Tolak
                     </button>
@@ -192,7 +192,7 @@ export function AdminConsignmentsClient() {
       </div>
 
       {/* Consignors & Revenue Recap (REV-03) */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <div className="px-4 py-3 border-b border-[#E1E4DC] font-bold text-sm">
           Rekap Penjualan & Hak Penitip
         </div>
@@ -217,14 +217,14 @@ export function AdminConsignmentsClient() {
                 <td className="px-4 py-3">{c.recap.qty} pcs</td>
                 <td className="px-4 py-3">{formatRupiah(c.recap.penjualan)}</td>
                 <td className="px-4 py-3 text-[#5A6B62]">{formatRupiah(c.recap.komisi)}</td>
-                <td className="px-4 py-3 font-bold text-[#2FA36B]">
+                <td className="px-4 py-3 font-bold text-[#24A879]">
                   {formatRupiah(c.recap.hak_penitip)}
                 </td>
                 <td className="px-4 py-3">
                   <button
                     type="button"
                     onClick={() => createPayout(c)}
-                    className="rounded-[8px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
+                    className="rounded-[12px] border border-[#E1E4DC] px-3 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
                   >
                     Buat Pencairan
                   </button>
@@ -236,7 +236,7 @@ export function AdminConsignmentsClient() {
       </div>
 
       {/* Payout History (REV-04) */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Riwayat Pencairan Penitip</h2>
         {payouts.length === 0 ? (
           <p className="text-xs text-[#5A6B62]">Belum ada pencairan.</p>
@@ -253,12 +253,12 @@ export function AdminConsignmentsClient() {
                   <button
                     type="button"
                     onClick={() => markPaid(p.id)}
-                    className="rounded-[8px] bg-[#176B45] text-white px-3 h-8 text-xs font-semibold"
+                    className="rounded-[12px] bg-[#145A45] text-white px-3 h-8 text-xs font-semibold"
                   >
                     Tandai Sudah Dibayar
                   </button>
                 ) : (
-                  <span className="rounded-[6px] bg-[#DCFCE7] text-[#166534] px-2.5 py-1 text-xs font-bold">
+                  <span className="rounded-[12px] bg-[#DCFCE7] text-[#166534] px-2.5 py-1 text-xs font-bold">
                     SUDAH DIBAYAR
                   </span>
                 )}

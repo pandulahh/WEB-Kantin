@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
         urutan: count + 1,
         deskripsi_singkat: body.deskripsi_singkat,
         ikon: body.ikon || "utensils",
-        warna_aksen: body.warna_aksen || "#FFF8EC",
+        warna_aksen: body.warna_aksen || "#FFF8EE",
         foto_kolase_url: body.foto_kolase_url || null,
       },
     });

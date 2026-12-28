@@ -105,9 +105,9 @@ export function ConsignClient({
 
   if (success) {
     return (
-      <div className="rounded-[28px] bg-[#FFFFFF] border border-[#176B45]/12 p-8 sm:p-12 text-center space-y-4">
-        <CheckCircle2 className="w-14 h-14 text-[#2FA36B] mx-auto" strokeWidth={1.75} />
-        <h2 className="text-2xl font-bold text-[#176B45]">Pengajuan Terkirim!</h2>
+      <div className="rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 p-8 sm:p-12 text-center space-y-4">
+        <CheckCircle2 className="w-14 h-14 text-[#24A879] mx-auto" strokeWidth={1.75} />
+        <h2 className="text-2xl font-bold text-[#145A45]">Pengajuan Terkirim!</h2>
         <p className="text-sm sm:text-base text-[#5A6B62] max-w-md mx-auto">
           Terima kasih, pengajuan titip jualan kamu sudah masuk antrean review pengurus SMART-K. Keputusan akan dikirim ke email <strong>{email}</strong> dalam maksimal 3 hari kerja.
         </p>
@@ -118,9 +118,9 @@ export function ConsignClient({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[28px] bg-[#FFFFFF] border border-[#176B45]/12 p-6 sm:p-8 space-y-6"
+      className="rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 p-6 sm:p-8 space-y-6"
     >
-      <h2 className="text-2xl font-bold text-[#176B45]">Formulir Pengajuan Titip Jualan</h2>
+      <h2 className="text-2xl font-bold text-[#145A45]">Formulir Pengajuan Titip Jualan</h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -131,7 +131,7 @@ export function ConsignClient({
             value={namaPenitip}
             onChange={(e) => setNamaPenitip(e.target.value)}
             placeholder="Contoh: Ibu Sari / Raka XI-B"
-            className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+            className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
           />
         </div>
         <div>
@@ -142,7 +142,7 @@ export function ConsignClient({
             value={kelasStatus}
             onChange={(e) => setKelasStatus(e.target.value)}
             placeholder="Contoh: Siswa XI-B / Orang Tua / UMKM"
-            className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+            className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
           />
         </div>
         <div>
@@ -153,7 +153,7 @@ export function ConsignClient({
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
             placeholder="08xxxxxxxxxx"
-            className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+            className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
           />
         </div>
         <div>
@@ -164,14 +164,14 @@ export function ConsignClient({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nama@email.com"
-            className="w-full h-[48px] px-4 rounded-[14px] bg-white border border-[#176B45]/20 text-sm"
+            className="w-full h-[48px] px-4 rounded-[12px] bg-white border border-[#145A45]/20 text-sm"
           />
         </div>
       </div>
 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-[#176B45]">Produk yang Diajukan</h3>
+          <h3 className="text-lg font-bold text-[#145A45]">Produk yang Diajukan</h3>
           {produkList.length < 5 && (
             <button
               type="button"
@@ -188,7 +188,7 @@ export function ConsignClient({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF8EC] px-4 h-[38px] text-xs font-bold text-[#176B45]"
+              className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#FFF8EE] px-4 h-[38px] text-xs font-bold text-[#145A45]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah Produk</span>
@@ -199,7 +199,7 @@ export function ConsignClient({
         {produkList.map((prod, idx) => (
           <div
             key={idx}
-            className="rounded-[20px] bg-white border border-[#176B45]/12 p-4 sm:p-5 space-y-4"
+            className="rounded-[12px] bg-white border border-[#145A45]/12 p-4 sm:p-5 space-y-4"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-[#5A6B62]">
@@ -223,7 +223,7 @@ export function ConsignClient({
                 <select
                   value={prod.category_id}
                   onChange={(e) => updateProduct(idx, { category_id: Number(e.target.value) })}
-                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#176B45]/15 text-sm"
+                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/15 text-sm"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -240,7 +240,7 @@ export function ConsignClient({
                   value={prod.nama}
                   onChange={(e) => updateProduct(idx, { nama: e.target.value })}
                   placeholder="Contoh: Pastel Isi Sayur"
-                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#176B45]/15 text-sm"
+                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/15 text-sm"
                 />
               </div>
               <div>
@@ -252,7 +252,7 @@ export function ConsignClient({
                   value={prod.harga}
                   onChange={(e) => updateProduct(idx, { harga: e.target.value })}
                   placeholder="5000"
-                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#176B45]/15 text-sm"
+                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/15 text-sm"
                 />
               </div>
               <div>
@@ -263,7 +263,7 @@ export function ConsignClient({
                   min={1}
                   value={prod.estimasi_stok}
                   onChange={(e) => updateProduct(idx, { estimasi_stok: e.target.value })}
-                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#176B45]/15 text-sm"
+                  className="w-full h-[46px] px-3 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/15 text-sm"
                 />
               </div>
             </div>
@@ -276,12 +276,12 @@ export function ConsignClient({
                 value={prod.deskripsi}
                 onChange={(e) => updateProduct(idx, { deskripsi: e.target.value })}
                 placeholder="Jelaskan komposisi, ukuran, atau keterangan alergen..."
-                className="w-full p-3 rounded-[12px] bg-[#FFFFFF] border border-[#176B45]/15 text-sm"
+                className="w-full p-3 rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/15 text-sm"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2 rounded-full bg-[#F5EDE0] px-4 h-[40px] text-xs font-bold text-[#176B45] cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-[12px] bg-[#FFF8EE] px-4 h-[40px] text-xs font-bold text-[#145A45] cursor-pointer">
                 <Upload className="w-4 h-4" />
                 <span>
                   {uploadingIdx === idx
@@ -304,7 +304,7 @@ export function ConsignClient({
                 <img
                   src={prod.foto_url}
                   alt="Preview"
-                  className="w-12 h-12 rounded-[10px] object-cover border border-[#176B45]/15"
+                  className="w-12 h-12 rounded-[12px] object-cover border border-[#145A45]/15"
                 />
               )}
             </div>
@@ -312,12 +312,12 @@ export function ConsignClient({
         ))}
       </div>
 
-      <label className="flex items-start gap-2.5 text-sm text-[#176B45] cursor-pointer">
+      <label className="flex items-start gap-2.5 text-sm text-[#145A45] cursor-pointer">
         <input
           type="checkbox"
           checked={agreeTerms}
           onChange={(e) => setAgreeTerms(e.target.checked)}
-          className="w-4 h-4 mt-1 accent-[#176B45]"
+          className="w-4 h-4 mt-1 accent-[#145A45]"
         />
         <span>
           Saya menjamin produk higienis, halal/aman dikonsumsi warga sekolah, dan bersedia mengikuti skema bagi hasil yang ditetapkan pengurus SMART-K.
@@ -325,7 +325,7 @@ export function ConsignClient({
       </label>
 
       {error && (
-        <div className="rounded-[14px] bg-[#B3261E]/10 px-4 py-3 text-sm font-semibold text-[#B3261E]">
+        <div className="rounded-[12px] bg-[#B3261E]/10 px-4 py-3 text-sm font-semibold text-[#B3261E]">
           {error}
         </div>
       )}
@@ -333,7 +333,7 @@ export function ConsignClient({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto rounded-full bg-[#FF9F43] text-[#176B45] px-8 h-[48px] font-bold text-base hover:brightness-95 disabled:opacity-60"
+        className="w-full sm:w-auto rounded-[12px] bg-[#FF784F] text-[#145A45] px-8 h-[48px] font-bold text-base hover:brightness-95 disabled:opacity-60"
       >
         {submitting ? "Mengirim Pengajuan..." : "Kirim Pengajuan Titip Jualan"}
       </button>

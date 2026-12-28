@@ -11,9 +11,9 @@ export default async function TitipJualanPage() {
 
   return (
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 space-y-8">
-      <section className="rounded-[28px] bg-[#176B45] text-[#FFFFFF] p-6 sm:p-10 space-y-6">
+      <section className="rounded-[12px] bg-[#145A45] text-[#FFFFFF] p-6 sm:p-10 space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#FFF8EC]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#FFF8EE]">
             Program Kemitraan Kantin
           </span>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -39,8 +39,8 @@ export default async function TitipJualanPage() {
               desc: "Produk tampil di katalog dengan label penitip. Rekap penjualan & pencairan transparan.",
             },
           ].map((item) => (
-            <div key={item.step} className="rounded-[20px] bg-white/10 p-4 space-y-1.5">
-              <div className="font-bold text-[#FF9F43]">{item.step}</div>
+            <div key={item.step} className="rounded-[12px] bg-white/10 p-4 space-y-1.5">
+              <div className="font-bold text-[#FF784F]">{item.step}</div>
               <p className="text-xs text-[#FFFFFF]/80 leading-relaxed">{item.desc}</p>
             </div>
           ))}

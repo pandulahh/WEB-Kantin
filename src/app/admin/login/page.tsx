@@ -40,16 +40,16 @@ export default function AdminLoginPage() {
     <div className="admin-shell min-h-screen bg-[#F5F6F3] flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-[400px] rounded-[12px] bg-white border border-[#E1E4DC] p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3">
-          <img src="/images/smart-k-logo.svg" alt="SMART-K" className="w-10 h-10 rounded-[10px]" />
+          <img src="/images/smart-k-logo.svg" alt="SMART-K" className="w-10 h-10 rounded-[12px]" />
           <div>
-            <h1 className="text-xl font-bold text-[#26332C]">Login Admin SMART-K</h1>
+            <h1 className="text-xl font-bold text-[#29352F]">Login Admin SMART-K</h1>
             <p className="text-xs text-[#5A6B62]">Khusus Super Admin & Pengurus Kantin</p>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="adm-email" className="block text-sm font-semibold text-[#26332C] mb-1">
+            <label htmlFor="adm-email" className="block text-sm font-semibold text-[#29352F] mb-1">
               Email
             </label>
             <input
@@ -59,11 +59,11 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@bradis.sch.id"
-              className="w-full h-11 px-3.5 rounded-[10px] border border-[#E1E4DC] text-sm"
+              className="w-full h-11 px-3.5 rounded-[12px] border border-[#E1E4DC] text-sm"
             />
           </div>
           <div>
-            <label htmlFor="adm-pass" className="block text-sm font-semibold text-[#26332C] mb-1">
+            <label htmlFor="adm-pass" className="block text-sm font-semibold text-[#29352F] mb-1">
               Password
             </label>
             <input
@@ -73,12 +73,12 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full h-11 px-3.5 rounded-[10px] border border-[#E1E4DC] text-sm"
+              className="w-full h-11 px-3.5 rounded-[12px] border border-[#E1E4DC] text-sm"
             />
           </div>
 
           {error && (
-            <div className="rounded-[8px] bg-[#FEE2E2] px-3 py-2 text-xs font-semibold text-[#B3261E]">
+            <div className="rounded-[12px] bg-[#FEE2E2] px-3 py-2 text-xs font-semibold text-[#B3261E]">
               {error}
             </div>
           )}
@@ -86,7 +86,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#176B45] text-white h-11 font-semibold text-sm hover:opacity-95 disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#145A45] text-white h-11 font-semibold text-sm hover:opacity-95 disabled:opacity-60"
           >
             <Lock className="w-4 h-4" />
             <span>{loading ? "Memverifikasi..." : "Masuk Dashboard"}</span>

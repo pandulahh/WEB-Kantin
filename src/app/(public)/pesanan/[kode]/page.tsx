@@ -11,7 +11,7 @@ export default async function OrderStatusPage({
   const { kode } = await params;
 
   return (
-    <Suspense fallback={<div className="max-w-[600px] mx-auto h-80 rounded-[28px] bg-[#F5EDE0] animate-pulse" />}>
+    <Suspense fallback={<div className="max-w-[600px] mx-auto h-80 rounded-[12px] bg-[#FFF8EE] animate-pulse" />}>
       <OrderStatusClient kode={kode} />
     </Suspense>
   );

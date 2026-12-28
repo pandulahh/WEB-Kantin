@@ -72,7 +72,7 @@ export function AdminScheduleClient() {
   return (
     <div className="space-y-6">
       {/* Buka Khusus Toggle (SCH-06) */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-bold text-sm">Buka Khusus Hari Ini</h2>
           <p className="text-xs text-[#5A6B62]">
@@ -82,8 +82,8 @@ export function AdminScheduleClient() {
         <button
           type="button"
           onClick={() => patchSchedule({ action: "toggle_special_open", value: !specialOpen })}
-          className={`rounded-[8px] px-4 h-9 text-xs font-bold ${
-            specialOpen ? "bg-[#2FA36B] text-white" : "border border-[#E1E4DC] text-[#26332C]"
+          className={`rounded-[12px] px-4 h-9 text-xs font-bold ${
+            specialOpen ? "bg-[#24A879] text-white" : "border border-[#E1E4DC] text-[#29352F]"
           }`}
         >
           {specialOpen ? "Buka Khusus: AKTIF" : "Aktifkan Buka Khusus"}
@@ -91,7 +91,7 @@ export function AdminScheduleClient() {
       </div>
 
       {/* Store Hours Mon-Sun (SCH-01) */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Jam Operasional Mingguan</h2>
         <div className="divide-y divide-[#E1E4DC]">
           {hours.map((h) => (
@@ -110,7 +110,7 @@ export function AdminScheduleClient() {
                       libur: h.libur,
                     })
                   }
-                  className="h-9 px-2 rounded-[6px] border border-[#E1E4DC] text-xs"
+                  className="h-9 px-2 rounded-[12px] border border-[#E1E4DC] text-xs"
                 />
                 <span>–</span>
                 <input
@@ -125,7 +125,7 @@ export function AdminScheduleClient() {
                       libur: h.libur,
                     })
                   }
-                  className="h-9 px-2 rounded-[6px] border border-[#E1E4DC] text-xs"
+                  className="h-9 px-2 rounded-[12px] border border-[#E1E4DC] text-xs"
                 />
                 <label className="flex items-center gap-1.5 text-xs ml-2">
                   <input
@@ -150,7 +150,7 @@ export function AdminScheduleClient() {
       </div>
 
       {/* Overrides / Holidays (SCH-05) */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-4">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-4">
         <h2 className="font-bold text-sm">Hari Libur & Pengecualian Tanggal</h2>
         <form
           onSubmit={(e) => {
@@ -166,12 +166,12 @@ export function AdminScheduleClient() {
             required
             value={newOv.tanggal}
             onChange={(e) => setNewOv({ ...newOv, tanggal: e.target.value })}
-            className="h-9 px-3 rounded-[8px] border border-[#E1E4DC] text-xs"
+            className="h-9 px-3 rounded-[12px] border border-[#E1E4DC] text-xs"
           />
           <select
             value={newOv.tipe}
             onChange={(e) => setNewOv({ ...newOv, tipe: e.target.value as OverrideType })}
-            className="h-9 px-3 rounded-[8px] border border-[#E1E4DC] text-xs bg-white"
+            className="h-9 px-3 rounded-[12px] border border-[#E1E4DC] text-xs bg-white"
           >
             <option value="TUTUP">Libur / Tutup</option>
             <option value="BUKA">Buka Khusus</option>
@@ -181,11 +181,11 @@ export function AdminScheduleClient() {
             placeholder="Keterangan (misal: Libur Semester)"
             value={newOv.keterangan}
             onChange={(e) => setNewOv({ ...newOv, keterangan: e.target.value })}
-            className="h-9 px-3 rounded-[8px] border border-[#E1E4DC] text-xs flex-1 min-w-[180px]"
+            className="h-9 px-3 rounded-[12px] border border-[#E1E4DC] text-xs flex-1 min-w-[180px]"
           />
           <button
             type="submit"
-            className="rounded-[8px] bg-[#176B45] text-white px-4 h-9 text-xs font-semibold"
+            className="rounded-[12px] bg-[#145A45] text-white px-4 h-9 text-xs font-semibold"
           >
             Simpan Tanggal
           </button>
@@ -212,7 +212,7 @@ export function AdminScheduleClient() {
       </div>
 
       {/* Pickup Slots */}
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] p-4 space-y-3">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] p-4 space-y-3">
         <h2 className="font-bold text-sm">Slot Waktu Pengambilan (Istirahat)</h2>
         <div className="divide-y divide-[#E1E4DC] text-sm">
           {slots.map((s) => (

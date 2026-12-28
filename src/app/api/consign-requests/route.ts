@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       tujuan: emailNorm,
       subjek: "[SMART-K] Pengajuan Titip Jualan Diterima",
       tipe: EmailType.TITIPAN_KONFIRMASI,
-      htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#176B45;">
+      htmlBody: `<div style="font-family:sans-serif;padding:20px;color:#145A45;">
         <h2>Halo ${input.nama_penitip},</h2>
         <p>Pengajuan titip jualan kamu (${input.produk.map((p) => p.nama).join(", ")}) telah kami terima dan sedang menunggu review pengurus SMART-K (maksimal 3 hari kerja).</p>
       </div>`,

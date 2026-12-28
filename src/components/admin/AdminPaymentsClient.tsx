@@ -69,12 +69,12 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
   return (
     <div className="space-y-4">
       {msg && (
-        <div className="rounded-[10px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold text-[#176B45]">
+        <div className="rounded-[12px] bg-white border border-[#E1E4DC] px-4 py-2.5 text-sm font-semibold text-[#145A45]">
           {msg}
         </div>
       )}
 
-      <div className="bg-white border border-[#E1E4DC] rounded-[10px] overflow-x-auto">
+      <div className="bg-white border border-[#E1E4DC] rounded-[12px] overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F5F6F3] border-b border-[#E1E4DC] text-xs uppercase text-[#5A6B62]">
             <tr>
@@ -117,7 +117,7 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
                   <td className="px-4 py-3 text-xs text-[#5A6B62]">{formatRupiah(p.fee_gateway)}</td>
                   <td className="px-4 py-3">
                     <span
-                      className={`inline-block rounded-[6px] px-2 py-0.5 text-xs font-bold ${
+                      className={`inline-block rounded-[12px] px-2 py-0.5 text-xs font-bold ${
                         p.status === "PAID"
                           ? "bg-[#DCFCE7] text-[#166534]"
                           : p.status === "LATE_PAID"
@@ -141,7 +141,7 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
                       <button
                         type="button"
                         onClick={() => act(p.id, "reconcile")}
-                        className="inline-flex items-center gap-1 rounded-[6px] border border-[#E1E4DC] px-2.5 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
+                        className="inline-flex items-center gap-1 rounded-[12px] border border-[#E1E4DC] px-2.5 h-8 text-xs font-semibold hover:bg-[#F5F6F3]"
                       >
                         <RefreshCw className="w-3 h-3" />
                         <span>Cek</span>
@@ -150,7 +150,7 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
                         <button
                           type="button"
                           onClick={() => act(p.id, "mark_paid_manual")}
-                          className="rounded-[6px] bg-[#176B45] text-white px-2.5 h-8 text-xs font-semibold"
+                          className="rounded-[12px] bg-[#145A45] text-white px-2.5 h-8 text-xs font-semibold"
                         >
                           Lunas Manual
                         </button>
@@ -159,7 +159,7 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
                         <button
                           type="button"
                           onClick={() => act(p.id, "reactivate_late")}
-                          className="rounded-[6px] bg-[#F5B942] text-white px-2.5 h-8 text-xs font-semibold"
+                          className="rounded-[12px] bg-[#FFD166] text-white px-2.5 h-8 text-xs font-semibold"
                         >
                           Aktifkan Ulang
                         </button>
@@ -168,7 +168,7 @@ export function AdminPaymentsClient({ role }: { role: AdminRole }) {
                         <button
                           type="button"
                           onClick={() => act(p.id, "refund")}
-                          className="rounded-[6px] border border-[#B3261E]/30 text-[#B3261E] px-2.5 h-8 text-xs font-semibold hover:bg-[#FEE2E2]"
+                          className="rounded-[12px] border border-[#B3261E]/30 text-[#B3261E] px-2.5 h-8 text-xs font-semibold hover:bg-[#FEE2E2]"
                         >
                           Refund
                         </button>

@@ -44,14 +44,14 @@ export function ProductDetailClient({
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 space-y-6">
       <Link
         href={`/menu?kategori=${product.category_slug}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#176B45] hover:underline"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#145A45] hover:underline"
       >
         <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
         <span>Kembali ke {product.category_nama}</span>
       </Link>
 
-      <div className="rounded-[28px] bg-[#FFFFFF] border border-[#176B45]/12 overflow-hidden grid md:grid-cols-12">
-        <div className="md:col-span-6 relative aspect-[4/3] md:aspect-auto md:min-h-[380px] bg-[#F5EDE0]">
+      <div className="rounded-[12px] bg-[#FFFFFF] border border-[#145A45]/12 overflow-hidden grid md:grid-cols-12">
+        <div className="md:col-span-6 relative aspect-[4/3] md:aspect-auto md:min-h-[380px] bg-[#FFF8EE]">
           {product.foto_url ? (
             <img
               src={product.foto_url}
@@ -59,7 +59,7 @@ export function ProductDetailClient({
               className={`w-full h-full object-cover ${!isOrderable ? "grayscale opacity-60" : ""}`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#176B45]/40">
+            <div className="w-full h-full flex items-center justify-center text-[#145A45]/40">
               <CategoryIcon name="utensils" className="w-16 h-16" />
             </div>
           )}
@@ -67,20 +67,18 @@ export function ProductDetailClient({
 
         <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#F5EDE0] px-3 py-1 text-xs font-bold text-[#176B45]">
-                {product.category_nama}
-              </span>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-[#145A45]">
+              <span>{product.category_nama}</span>
               {product.bisa_preorder && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF8EC] px-3 py-1 text-xs font-bold text-[#176B45]">
-                  <CalendarCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span className="inline-flex items-center gap-1 text-[#5A6B62] font-semibold">
+                  <CalendarCheck className="w-3.5 h-3.5 text-[#145A45]" strokeWidth={1.75} />
                   <span>Bisa pre-order</span>
                 </span>
               )}
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#176B45]">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#145A45]">
                 {product.nama}
               </h1>
               {product.consignor_label && (
@@ -88,7 +86,7 @@ export function ProductDetailClient({
               )}
             </div>
 
-            <div className="text-2xl sm:text-3xl font-bold text-[#176B45]">
+            <div className="text-2xl sm:text-3xl font-bold text-[#145A45]">
               {formatRupiah(product.harga)}
             </div>
 
@@ -96,8 +94,8 @@ export function ProductDetailClient({
               {product.deskripsi}
             </p>
 
-            <div className="rounded-[16px] bg-white/80 border border-[#176B45]/10 p-4 space-y-2 text-sm">
-              <div className="flex items-center gap-2 font-semibold text-[#176B45]">
+            <div className="rounded-[12px] bg-white/80 border border-[#145A45]/10 p-4 space-y-2 text-sm">
+              <div className="flex items-center gap-2 font-semibold text-[#145A45]">
                 <Clock className="w-4 h-4 text-[#5A6B62]" strokeWidth={1.75} />
                 <span>Status: {product.status_label}</span>
               </div>
@@ -115,11 +113,11 @@ export function ProductDetailClient({
             {isOrderable ? (
               inCart ? (
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center rounded-full bg-[#176B45] text-[#FFFFFF] h-[48px] px-2 gap-3">
+                  <div className="inline-flex items-center rounded-[12px] bg-[#145A45] text-[#FFFFFF] h-[48px] px-2 gap-3">
                     <button
                       type="button"
                       onClick={() => updateQty(product.id, inCart.qty - 1, maxAllowed)}
-                      className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/15"
+                      className="w-9 h-9 rounded-[12px] flex items-center justify-center hover:bg-white/15"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -127,14 +125,14 @@ export function ProductDetailClient({
                     <button
                       type="button"
                       onClick={handleAdd}
-                      className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/15"
+                      className="w-9 h-9 rounded-[12px] flex items-center justify-center hover:bg-white/15"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
                   <Link
                     href="/keranjang"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF9F43] text-[#176B45] h-[48px] px-6 font-bold text-base"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#FF784F] text-[#145A45] h-[48px] px-6 font-bold text-base"
                   >
                     <ShoppingBag className="w-4 h-4" />
                     <span>Lihat Keranjang</span>
@@ -144,7 +142,7 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FF9F43] text-[#176B45] h-[48px] px-6 font-bold text-base hover:brightness-95 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#FF784F] text-[#145A45] h-[48px] px-6 font-bold text-base hover:brightness-95 transition-all"
                 >
                   <Plus className="w-5 h-5" strokeWidth={2} />
                   <span>Tambah ke Keranjang</span>
@@ -154,7 +152,7 @@ export function ProductDetailClient({
               <button
                 type="button"
                 disabled
-                className="w-full rounded-full bg-[#176B45]/10 text-[#5A6B62] h-[48px] font-semibold cursor-not-allowed"
+                className="w-full rounded-[12px] bg-[#145A45]/10 text-[#5A6B62] h-[48px] font-semibold cursor-not-allowed"
               >
                 {product.status_label}
               </button>
