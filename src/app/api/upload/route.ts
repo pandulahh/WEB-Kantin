@@ -34,6 +34,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Optional Cloudinary upload for serverless environments (e.g. Vercel)
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+    const uploadPreset = process.env.CLOUDINARY_UPLOAD_PRESET;
+    if (cloudName && uploadPreset) {
+      const cloudForm = new FormData();
+      cloudForm.append("file", file);
+      cloudForm.append("upload_preset", uploadPreset);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+        method: "POST",
+        body: cloudForm,
+      });
+      if (!res.ok) {
+        return NextResponse.json({ error: "Gagal mengunggah gambar ke Cloudinary." }, { status: 502 });
+      }
+      const data = (await res.json()) as { secure_url?: string };
+      if (data.secure_url) {
+        return NextResponse.json({ url: data.secure_url });
+      }
+    }
+
     const buffer = Buffer.from(await file.arrayBuffer());
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await mkdir(uploadDir, { recursive: true });
@@ -43,6 +63,16 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ url: `/uploads/${filename}` });
   } catch (err) {
+    const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
+    if (code === "EROFS" || code === "EACCES") {
+      return NextResponse.json(
+        {
+          error:
+            "Server serverless (Vercel) tidak mendukung simpan file lokal. Atur CLOUDINARY_CLOUD_NAME dan CLOUDINARY_UPLOAD_PRESET untuk upload gambar.",
+        },
+        { status: 400 }
+      );
+    }
     console.error("POST /api/upload error:", err);
     return NextResponse.json({ error: "Gagal mengunggah gambar." }, { status: 500 });
   }
