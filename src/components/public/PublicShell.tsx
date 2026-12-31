@@ -219,15 +219,15 @@ export function PublicShell({
         </div>
       )}
 
-      {/* Mobile Bottom Floating Navigation (Beranda centered) */}
+      {/* Mobile Bottom Floating Navigation (Beranda on the left) */}
       <nav
         aria-label="Navigasi bawah mobile"
         className="sm:hidden fixed bottom-3 inset-x-4 z-30 rounded-[12px] bg-[#145A45] shadow-[0_6px_20px_rgba(20,90,69,0.25)] px-1.5 py-1 grid grid-cols-5 items-center pb-[max(4px,env(safe-area-inset-bottom))]"
       >
         {[
+          { href: "/", label: "Beranda", Icon: Home },
           { href: "/menu", label: "Menu", Icon: UtensilsCrossed },
           { href: "/pengelola", label: "Pengelola", Icon: UserCheck },
-          { href: "/", label: "Beranda", Icon: Home },
           { href: "/titip-jualan", label: "Titip", Icon: Store },
           { href: "/tentang", label: "Tentang", Icon: Info },
         ].map(({ href, label, Icon }) => {
